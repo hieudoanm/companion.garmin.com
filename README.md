@@ -78,6 +78,15 @@ vendors the SVGs for the site.
 - Watchface drawing is generally resolution-independent (`dc.getWidth()` / `dc.getHeight()`), but manifests/products should be checked before targeting other devices.
 - Install a built PRG by copying it to `GARMIN/APPS/` on the watch (USB mass storage) or use Garmin tools/simulator workflows.
 
+## Contributing
+
+Monkey C formatting/linting uses the `monkey` CLI from the companion repo
+<https://github.com/hieudoanm/monkey> (`monkey check apps/` must pass before
+`.mc` edits are done; `monkey format --write apps/` applies formatting). App
+builds require the Connect IQ SDK and a developer key — see
+[`AGENTS.md`](AGENTS.md). Please read [`CONTRIBUTING.md`](CONTRIBUTING.md)
+first.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
