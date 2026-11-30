@@ -122,7 +122,7 @@ jobs:
           git push origin :refs/tags/latest || true
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: latest
           name: FR55 Watchfaces (latest)
