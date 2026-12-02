@@ -2,11 +2,9 @@
 
 Guidance for coding agents working in `apps/hands`.
 
-## Purpose
-
 **Hands** is a minimal analog Connect IQ watchface for the Forerunner 55 (`fr55`, 240×240 MIP): black background, red hour/minute hands, and a small implied pivot (no numerals/ticks/text).
 
-## Key files
+## Structure
 
 - `manifest.xml` — app id `60b87680-1472-426d-b580-eceafdb82dc8`, `type="watchface"`, entry `App`, `minApiLevel="1.2.0"`, products include `fr55`/`venu3`/`fenix7`/`epix2`/`fr965`/`vivoactive5`, `eng`, no permissions.
 - `source/App.mc` — app entry.
@@ -18,7 +16,7 @@ Guidance for coding agents working in `apps/hands`.
 - `resources/strings/strings.xml` — `AppName` = `Hands`.
 - `Makefile` — `build`, `simulator`, `run`, `clean` (outputs `bin/hands.prg`).
 
-## Build/run
+## Commands
 
 Requires Connect IQ SDK and a developer key.
 
@@ -30,9 +28,14 @@ make run
 make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
 ```
 
-## Notes for changes
+## Conventions
 
 - Primary target is `fr55`; keep layout/device-size calculations resolution-aware (`dc.getWidth/Height`).
 - Watch faces get `onUpdate()` automatically (once per minute in low-power mode, once per second in high-power mode) — do not call `WatchUi.requestUpdate()` inside `onUpdate()`; that creates a redraw loop and battery drain.
 - After `.mc` changes, run `monkey check apps/` and `monkey format --write apps/` (the `monkey` CLI from `hieudoanm/monkey`, on PATH).
 - Do not commit `bin/`, local SDK paths, or developer keys.
+
+## Validation
+
+`monkey check apps/` must pass after `.mc`/`.jungle` edits; `make build`
+requires the Connect IQ SDK + developer key (see root AGENTS.md).

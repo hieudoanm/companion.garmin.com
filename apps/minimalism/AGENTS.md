@@ -2,11 +2,9 @@
 
 Guidance for coding agents working in `apps/minimalism`.
 
-## Purpose
-
 **Minimalism** is a Connect IQ watchface for `fr55` (240×240 MIP): black background, red hour/minute dots on an invisible ring, and centered heart rate (fallback to `HH:mm` when unavailable).
 
-## Key files
+## Structure
 
 - `manifest.xml` — app id `97632e2e-318b-41f7-a444-d911596b8bf9`, `type="watchface"`, entry `App`, `minApiLevel="1.2.0"`, products include `fr55`/`venu3`/`fenix7`/`epix2`/`fr965`/`vivoactive5`, `eng`, no permissions.
 - `source/App.mc` — app entry.
@@ -18,7 +16,7 @@ Guidance for coding agents working in `apps/minimalism`.
 - `resources/strings/strings.xml` — `AppName` = `Minimalism`.
 - `Makefile` — `build`, `simulator`, `run`, `clean` (outputs `bin/minimalism.prg`).
 
-## Build/run
+## Commands
 
 Requires Connect IQ SDK and a developer key.
 
@@ -30,9 +28,14 @@ make run
 make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
 ```
 
-## Notes for changes
+## Conventions
 
 - Primary target is `fr55`; keep geometry device-size aware.
 - Heart rate may be `null`; preserve a safe fallback.
 - After `.mc` changes, run `monkey check apps/` and `monkey format --write apps/` (the `monkey` CLI from `hieudoanm/monkey`, on PATH).
 - Do not commit `bin/`, local SDK paths, or developer keys.
+
+## Validation
+
+`monkey check apps/` must pass after `.mc`/`.jungle` edits; `make build`
+requires the Connect IQ SDK + developer key (see root AGENTS.md).

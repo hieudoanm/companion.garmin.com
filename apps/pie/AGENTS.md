@@ -2,11 +2,9 @@
 
 Guidance for coding agents working in `apps/pie`.
 
-## Purpose
-
 **Pie** is a Connect IQ watchface for `fr55` (240×240 MIP) implementing the `pie` design from `assets/design/svg/pie.svg`.
 
-## Key files
+## Structure
 
 - `manifest.xml` — `type="watchface"`, entry `App`, `minApiLevel="1.2.0"`, products include `fr55`/`venu3`/`fenix7`/`epix2`/`fr965`/`vivoactive5`, `eng`, no permissions.
 - `source/App.mc` — app entry.
@@ -14,7 +12,7 @@ Guidance for coding agents working in `apps/pie`.
 - `resources/strings/strings.xml` — `AppName` = `Pie`.
 - `Makefile` — `build`, `simulator`, `run`, `clean` (outputs `bin/pie.prg`).
 
-## Build/run
+## Commands
 
 Requires Connect IQ SDK and a developer key.
 
@@ -26,8 +24,13 @@ make run
 make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
 ```
 
-## Notes for changes
+## Conventions
 
 - Primary target is `fr55`; keep geometry device-size aware (`dc.getWidth/Height`).
 - After `.mc` changes, run `monkey check apps/` and `monkey format --write apps/` (the `monkey` CLI from `hieudoanm/monkey`, on PATH).
 - Do not commit `bin/`, local SDK paths, or developer keys.
+
+## Validation
+
+`monkey check apps/` must pass after `.mc`/`.jungle` edits; `make build`
+requires the Connect IQ SDK + developer key (see root AGENTS.md).
