@@ -14,7 +14,7 @@ Connect IQ watchfaces for the **Garmin Forerunner 55** (`fr55`, 240×240 MIP), w
 
 ## What's in this repo
 
-- **[`apps/`](apps/)** — 16 buildable Connect IQ watchface apps. Each app has its own `manifest.xml`, `monkey.jungle`, `resources/`, `App.mc`, and `View.mc` so it can be built/run independently — see [`apps/README.md`](apps/README.md) for the full list.
+- **[`packages/apps/`](packages/apps/)** — 16 buildable Connect IQ watchface apps. Each app has its own `manifest.xml`, `monkey.jungle`, `resources/`, `App.mc`, and `View.mc` so it can be built/run independently — see [`packages/apps/README.md`](packages/apps/README.md) for the full list.
 - **[`packages/landing/`](packages/landing/)** — static landing page and documentation site deployed to GitHub Pages.
 - **[`assets/`](assets/)** — design previews (`assets/design/svg|png`, 16 watchface concepts) and branding (`assets/branding/`).
 - **[`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)** — builds all watchface apps into `.prg` files, publishes them to a rolling `latest` GitHub release, and deploys the landing page to GitHub Pages on `master`.
@@ -27,7 +27,7 @@ Monkey C editor tooling (VS Code/Zed extensions, `monkey` CLI) lives in the comp
 ```text
 .
 ├── .github/workflows/ci.yaml   # build landing + deploy to GitHub Pages
-├── apps/                       # 16 buildable Connect IQ watchface apps
+├── packages/apps/                       # 16 buildable Connect IQ watchface apps
 ├── assets/                     # design previews, logos, OG images, svg-to-png.sh
 └── packages/
     └── landing/                # GitHub Pages landing page + docs
@@ -38,7 +38,7 @@ Monkey C editor tooling (VS Code/Zed extensions, `monkey` CLI) lives in the comp
 Each app is buildable from its own directory with the Connect IQ SDK.
 
 ```bash
-cd apps/hands
+cd packages/apps/hands
 make build                      # builds bin/hands.prg for fr55
 make run                        # builds, starts simulator, launches with monkeydo
 ```
@@ -54,8 +54,8 @@ make build DEVICE=fr55 \
 Direct SDK commands also work:
 
 ```bash
-monkeyc -f apps/hands/monkey.jungle -d fr55 -o apps/hands/bin/hands.prg -y /path/to/developer_key -w
-monkeydo apps/hands/bin/hands.prg fr55
+monkeyc -f packages/apps/hands/monkey.jungle -d fr55 -o packages/apps/hands/bin/hands.prg -y /path/to/developer_key -w
+monkeydo packages/apps/hands/bin/hands.prg fr55
 ```
 
 ## Watchface designs
@@ -67,9 +67,9 @@ vendors the SVGs for the site.
 
 ## CI and pages
 
-`.github/workflows/ci.yaml` runs for changes under `apps/**`, `assets/**`, `packages/landing/**`, `ci/**`, and on workflow dispatch. On pushes to `master`, it:
+`.github/workflows/ci.yaml` runs for changes under `packages/apps/**`, `assets/**`, `packages/landing/**`, `ci/**`, and on workflow dispatch. On pushes to `master`, it:
 
-- builds every app in `apps/` into a signed `fr55-*.prg` with the Connect IQ SDK and publishes them to the rolling `latest` GitHub release (notes: [`RELEASE.md`](RELEASE.md)) — CI generates a throwaway signing key, so no secrets are needed
+- builds every app in `packages/apps/` into a signed `fr55-*.prg` with the Connect IQ SDK and publishes them to the rolling `latest` GitHub release (notes: [`RELEASE.md`](RELEASE.md)) — CI generates a throwaway signing key, so no secrets are needed
 - builds the landing page and deploys it to GitHub Pages at <https://hieudoanm.github.io/fr55/>
 
 ## Device notes
@@ -81,8 +81,8 @@ vendors the SVGs for the site.
 ## Contributing
 
 Monkey C formatting/linting uses the `monkey` CLI from the companion repo
-<https://github.com/hieudoanm/monkey> (`monkey check apps/` must pass before
-`.mc` edits are done; `monkey format --write apps/` applies formatting). App
+<https://github.com/hieudoanm/monkey> (`monkey check packages/apps/` must pass before
+`.mc` edits are done; `monkey format --write packages/apps/` applies formatting). App
 builds require the Connect IQ SDK and a developer key — see
 [`AGENTS.md`](AGENTS.md). Please read [`CONTRIBUTING.md`](CONTRIBUTING.md)
 first.

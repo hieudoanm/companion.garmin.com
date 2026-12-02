@@ -6,7 +6,7 @@ companion repo `hieudoanm/monkey` — do not re-add it here.
 
 ## Structure
 
-- `apps/` — 16 buildable Connect IQ watchface apps. Each app is self-contained:
+- `packages/apps/` — 16 buildable Connect IQ watchface apps. Each app is self-contained:
   `manifest.xml`, `monkey.jungle`, `resources/`, `source/App.mc`,
   `source/View.mc`, and a `Makefile` — one app per design in
   `assets/design/svg/` (each has its own `AGENTS.md`).
@@ -24,14 +24,14 @@ companion repo `hieudoanm/monkey` — do not re-add it here.
 ## Commands
 
 ```bash
-monkey check apps/            # lint + format-check (*.mc / *.jungle)
-monkey format --write apps/   # apply formatting
+monkey check packages/apps/            # lint + format-check (*.mc / *.jungle)
+monkey format --write packages/apps/   # apply formatting
 
 cd packages/landing
 pnpm install && pnpm run dev  # landing dev server
 pnpm run build                # static export → out/
 
-cd apps/<name>
+cd packages/apps/<name>
 make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
 ```
 
@@ -44,24 +44,24 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
   permissions, languages, or API level.
 - Do not commit secrets, developer keys, SDK credentials, or local machine
   paths as required defaults beyond existing local-dev conventions.
-- `apps/*/bin/`, `node_modules/`, `packages/landing/out/`, and generated
+- `packages/apps/*/bin/`, `node_modules/`, `packages/landing/out/`, and generated
   artifacts should not be committed unless explicitly intended.
-- `monkey check apps/` must pass before considering `.mc` edits complete.
+- `monkey check packages/apps/` must pass before considering `.mc` edits complete.
 - Do not claim an app build/run succeeded unless you actually ran it in an
   environment with the required SDK/key.
 - `output: "export"` must stay in the landing `next.config.ts`; `basePath`/
   `assetPrefix` are `/fr55` in production.
-- CI is triggered by changes under `apps/**`, `assets/**`,
+- CI is triggered by changes under `packages/apps/**`, `assets/**`,
   `packages/landing/**`, `ci/**`, and workflow dispatch. Every run lints
-  `apps/` with `monkey check` (CI downloads the prebuilt
+  `packages/apps/` with `monkey check` (CI downloads the prebuilt
   `cli-monkey-x86_64-unknown-linux-gnu` binary from the `hieudoanm/monkey`
-  `latest` release). On `master`/`main` pushes, CI builds all `apps/*` into
+  `latest` release). On `master`/`main` pushes, CI builds all `packages/apps/*` into
   signed `.prg` files and publishes them to the rolling `latest` release.
 - The CI signing key is ephemeral — fine for sideloaded PRGs. If the apps are
   ever submitted to the Garmin store, sign with the real developer key.
 - Be careful changing `.github/workflows/ci.yaml`: pnpm must be available
   before `actions/setup-node` when using `cache: pnpm`.
-- Update `README.md`, `apps/README.md`, or landing docs when
+- Update `README.md`, `packages/apps/README.md`, or landing docs when
   behavior/commands/structure change. Design previews live in
   `assets/design/svg|png`; `assets/svg-to-png.sh` regenerates PNGs and
   `assets/sync-assets.sh` syncs branding into `packages/landing/public/`.
@@ -70,6 +70,6 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
 
 ## Validation
 
-- `monkey check apps/` clean for Monkey C changes.
+- `monkey check packages/apps/` clean for Monkey C changes.
 - `pnpm run build` produces `packages/landing/out/` for landing changes.
 - App builds verified with the real SDK + developer key.

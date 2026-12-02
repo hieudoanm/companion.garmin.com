@@ -60,13 +60,13 @@ See [`01-requirements.md`](01-requirements.md).
 
 ### Journey B — Build an app
 
-1. `cd apps/<name> && make build DEVICE=fr55 SDK=… DEVELOPER_KEY=…`.
+1. `cd packages/apps/<name> && make build DEVICE=fr55 SDK=… DEVELOPER_KEY=…`.
 
 ## 6. Application surface
 
 | Surface            | Purpose                                   |
 | ------------------ | ----------------------------------------- |
-| `apps/*`           | 16 self-contained Monkey C watchfaces     |
+| `packages/apps/*`  | 16 self-contained Monkey C watchfaces     |
 | `packages/landing` | Next.js static site + docs → GitHub Pages |
 | `assets/`          | Design previews (`design/svg              | png`), branding, sync scripts |
 | `ci/devices/`      | Vendored `fr55` device files for CI       |

@@ -17,6 +17,6 @@ level — check the manifest before relying on an API.
 
 ## CI contract
 
-- `monkey check apps/` must pass (lint + format).
-- PR builds run on changes under `apps/**`, `assets/**`,
+- `monkey check packages/apps/` must pass (lint + format).
+- PR builds run on changes under `packages/apps/**`, `assets/**`,
   `packages/landing/**`, `ci/**`.

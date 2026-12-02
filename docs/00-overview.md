@@ -7,7 +7,7 @@ Product vision and scope for `fr55`.
   self-contained Monkey C project, plus a landing/docs site.
 - **Why it exists:** share purpose-built watchface designs and let users
   sideload `.prg` builds without the Connect IQ store.
-- **Surfaces:** `apps/<name>/` (manifest.xml, monkey.jungle, resources/,
+- **Surfaces:** `packages/apps/<name>/` (manifest.xml, monkey.jungle, resources/,
   source/App.mc, source/View.mc, Makefile), `packages/landing`,
   `assets/design/svg|png` previews.
 - **Scope boundary:** `fr55` is the primary and only CI target; do not add

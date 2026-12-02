@@ -1,6 +1,6 @@
 # 11 — Deployment
 
-- **Apps:** CI builds `apps/*` into signed `.prg`s (throwaway openssl key
+- **Apps:** CI builds `packages/apps/*` into signed `.prg`s (throwaway openssl key
   generated per run — sideload-grade, not store-grade) and publishes them
   to the rolling `latest` GitHub release.
 - **Landing:** `packages/landing` static export → GitHub Pages at

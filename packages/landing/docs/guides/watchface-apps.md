@@ -1,6 +1,6 @@
 # Watchface apps
 
-Sixteen watchfaces ship under `apps/` — one per design in
+Sixteen watchfaces ship under `packages/apps/` — one per design in
 [`assets/design/svg/`](../../../../../assets/design/svg/). Download the compiled
 `.prg` for each from the
 [`latest` release](https://github.com/hieudoanm/fr55/releases/latest).

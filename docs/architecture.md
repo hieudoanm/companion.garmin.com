@@ -4,7 +4,7 @@
 
 ```
 fr55/
-├── apps/<name>/           # self-contained Connect IQ app
+├── packages/apps/<name>/           # self-contained Connect IQ app
 │   ├── manifest.xml       # product/permissions/API level
 │   ├── monkey.jungle      # project file list
 │   ├── resources/         # drawables/images
@@ -24,7 +24,7 @@ fr55/
 ## Build pipeline
 
 ```
-assets/design/svg/<name>.svg ──design──► apps/<name>/source/*.mc
+assets/design/svg/<name>.svg ──design──► packages/apps/<name>/source/*.mc
         │                                     │ make build
         ▼                                     ▼
    png previews (svg-to-png)              bin/<name>.prg

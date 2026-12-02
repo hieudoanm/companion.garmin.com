@@ -24,7 +24,7 @@ const FEATURES: Feature[] = [
   {
     icon: PiWatch,
     title: '16 watchfaces',
-    body: 'hands, rings, dotmatrix, compass, and more — each a self-contained Connect IQ app under apps/ that builds independently.',
+    body: 'hands, rings, dotmatrix, compass, and more — each a self-contained Connect IQ app under packages/apps/ that builds independently.',
   },
   {
     icon: PiImages,
@@ -54,7 +54,7 @@ const FEATURES: Feature[] = [
 ];
 
 const HERO_LINES = [
-  '$ cd apps/hands && make build DEVICE=fr55',
+  '$ cd packages/apps/hands && make build DEVICE=fr55',
   'Built bin/hands.prg',
   '$ monkeydo bin/hands.prg fr55',
   'Simulator running — hands watchface active',
@@ -64,25 +64,31 @@ const DEMO_TERMINALS: { caption: string; lines: string[]; wide?: boolean }[] = [
   {
     caption: 'Build a watchface PRG',
     wide: true,
-    lines: ['$ cd apps/hands && make build DEVICE=fr55', 'Built bin/hands.prg'],
+    lines: [
+      '$ cd packages/apps/hands && make build DEVICE=fr55',
+      'Built bin/hands.prg',
+    ],
   },
   {
     caption: 'Direct SDK commands',
     lines: [
-      '$ monkeyc -f apps/hands/monkey.jungle -d fr55 -o apps/hands/bin/hands.prg -y developer_key.der -w',
+      '$ monkeyc -f packages/apps/hands/monkey.jungle -d fr55 -o packages/apps/hands/bin/hands.prg -y developer_key.der -w',
       'Built hands.prg',
     ],
   },
   {
     caption: 'Preview in the simulator',
-    lines: ['$ monkeydo apps/hands/bin/hands.prg fr55', 'Simulator running'],
+    lines: [
+      '$ monkeydo packages/apps/hands/bin/hands.prg fr55',
+      'Simulator running',
+    ],
   },
 ];
 
 const STEPS = [
   {
     title: 'Clone the repo',
-    body: 'Each watchface lives in its own directory under apps/ with a Makefile, manifest, and Monkey C sources.',
+    body: 'Each watchface lives in its own directory under packages/apps/ with a Makefile, manifest, and Monkey C sources.',
     snippet: 'git clone https://github.com/hieudoanm/fr55.git',
   },
   {
@@ -98,7 +104,7 @@ const STEPS = [
 ];
 
 const INSTALL_LINES = [
-  '$ cd apps/hands',
+  '$ cd packages/apps/hands',
   '$ make build DEVICE=fr55 \\',
   '    SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" \\',
   '    DEVELOPER_KEY="$HOME/.config/garmin/developer_key"',

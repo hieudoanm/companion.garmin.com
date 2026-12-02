@@ -3,7 +3,8 @@
 Next.js 16 (App Router) static-export landing page + docs site, deployed to
 GitHub Pages at `https://hieudoanm.github.io/fr55/` (project site —
 `basePath: "/fr55"`, `assetPrefix` likewise in production). Content is
-watchface-focused: the four `apps/` faces, the 16-design gallery, and docs.
+watchface-focused: the four `packages/apps/` faces, the 16-design gallery, and
+docs.
 
 ## Commands
 

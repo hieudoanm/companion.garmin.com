@@ -7,5 +7,5 @@
   holds images/drawables.
 - **Design assets** — `assets/design/svg/<name>.svg` is the canonical
   preview; `png/` renders are generated.
-- **Release artifacts** — `apps/*/bin/*.prg` (gitignored) → CI packages
+- **Release artifacts** — `packages/apps/*/bin/*.prg` (gitignored) → CI packages
   into the `latest` release.

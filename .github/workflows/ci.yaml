@@ -34,7 +34,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/monkey"
 
       - name: Lint Monkey C sources
-        run: '"$RUNNER_TEMP/monkey" check apps/'
+        run: '"$RUNNER_TEMP/monkey" check packages/apps/'
 
   apps-build:
     name: Apps - Build PRGs
@@ -100,11 +100,11 @@ jobs:
           mkdir -p dist
           for app in barcode binary chronograph compass dotmatrix ecg hands maximalism minimalism moon pie rings roman spiral split timezones; do
             echo "== building $app"
-            make -C "apps/$app" build \
+            make -C "packages/apps/$app" build \
               DEVICE=fr55 \
               SDK="$SDK_DIR" \
               DEVELOPER_KEY="$RUNNER_TEMP/developer_key.der"
-            cp "apps/$app/bin/$app.prg" "dist/fr55-$app.prg"
+            cp "packages/apps/$app/bin/$app.prg" "dist/fr55-$app.prg"
           done
 
       - name: Upload PRG artifacts

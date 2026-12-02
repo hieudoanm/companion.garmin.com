@@ -24,5 +24,5 @@ conventional 10:10 hand position for analog faces. The rendered PNGs live in
 | `compass`     | Cardinal N/E/S/W markers with a red needle on the minute bearing.   |
 | `moon`        | Waxing moon phase over a starfield with the time underneath.        |
 
-All 16 designs are buildable Connect IQ apps under `apps/` — see
+All 16 designs are buildable Connect IQ apps under `packages/apps/` — see
 [Watchface apps](watchface-apps.md) for the full list.

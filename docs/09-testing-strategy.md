@@ -1,6 +1,6 @@
 # 09 — Testing Strategy
 
-- **Lint/format gate** — `monkey check apps/` in CI and locally before
+- **Lint/format gate** — `monkey check packages/apps/` in CI and locally before
   considering `.mc` edits done.
 - **Build verification** — each app's Makefile must build a `.prg` with
   the real Connect IQ SDK + developer key; `make run` launches

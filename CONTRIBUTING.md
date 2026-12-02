@@ -6,7 +6,7 @@ Thanks for contributing to the Forerunner 55 Connect IQ watchface repo.
 
 This repo contains:
 
-- `apps/*` — buildable Connect IQ watchface apps (Monkey C).
+- `packages/apps/*` — buildable Connect IQ watchface apps (Monkey C).
 - `packages/landing` — static landing page + docs deployed to GitHub Pages.
 - `assets/*` — design previews, logos, and OG assets.
 
@@ -33,14 +33,14 @@ cd packages/landing
 pnpm install
 ```
 
-## Watchface apps (`apps/*`)
+## Watchface apps (`packages/apps/*`)
 
 Each app is self-contained (`manifest.xml`, `monkey.jungle`, `resources/`, `source/*App.mc`, `source/*View.mc`).
 
 Build/run from an app directory:
 
 ```bash
-cd apps/hands
+cd packages/apps/hands
 make build
 make run
 ```
@@ -54,7 +54,7 @@ make build DEVICE=fr55 SDK="/path/to/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="/path/
 Keep changes focused, preserve the Forerunner 55 (`fr55`) target unless intentionally expanding device support, and check manifests when adding products/permissions.
 
 Monkey C formatting/linting uses the `monkey` CLI (from `hieudoanm/monkey`,
-on PATH): `monkey check apps/` and `monkey format --write apps/`.
+on PATH): `monkey check packages/apps/` and `monkey format --write packages/apps/`.
 
 ## Landing page (`packages/landing`)
 
@@ -69,7 +69,7 @@ pnpm run build
 
 ## CI
 
-`.github/workflows/ci.yaml` runs for changes under `apps/**`, `assets/**`, `packages/landing/**`, and workflow dispatch. It builds the landing page and deploys it to GitHub Pages on pushes to `master`/`main`.
+`.github/workflows/ci.yaml` runs for changes under `packages/apps/**`, `assets/**`, `packages/landing/**`, and workflow dispatch. It builds the landing page and deploys it to GitHub Pages on pushes to `master`/`main`.
 
 ## Pull requests
 

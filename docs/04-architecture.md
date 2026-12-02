@@ -2,7 +2,7 @@
 
 See [`architecture.md`](architecture.md) for details.
 
-- **`apps/`** — 16 independent Connect IQ apps; each is self-contained
+- **`packages/apps/`** — 16 independent Connect IQ apps; each is self-contained
   (`manifest.xml`, `monkey.jungle`, `resources/`, `source/`, `Makefile`)
   and maps to a design in `assets/design/svg/`. Apps do not share code.
 - **`packages/landing`** — Next.js static-export site + docs → GitHub
