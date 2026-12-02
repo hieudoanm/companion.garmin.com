@@ -60,6 +60,7 @@ pnpm run build   # static export → out/
 ## CI/pages
 
 - CI is triggered by changes under `apps/**`, `assets/**`, `packages/landing/**`, `ci/**`, and workflow dispatch.
+- Every run (including PRs) lints `apps/` with `monkey check` — CI downloads the prebuilt `cli-monkey-x86_64-unknown-linux-gnu` binary from the `hieudoanm/monkey` `latest` GitHub release.
 - On pushes to `master`/`main`, CI builds all `apps/*` into signed `.prg` files (Connect IQ SDK downloaded publicly; `fr55` device files from `ci/devices/fr55.zip`; a throwaway PKCS#8 key generated with openssl signs each build), publishes them to the rolling `latest` GitHub release (notes from `RELEASE.md`), and deploys `packages/landing/out` to GitHub Pages.
 - The CI signing key is ephemeral — fine for sideloaded PRGs. If the apps are ever submitted to the Garmin store, sign with the real developer key instead.
 - Be careful changing `.github/workflows/ci.yaml`: pnpm must be available before `actions/setup-node` when using `cache: pnpm`.

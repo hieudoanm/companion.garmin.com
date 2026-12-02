@@ -12,7 +12,7 @@ class View extends WatchUi.WatchFace {
   function onUpdate(dc as Dc) as Void {
     var w = dc.getWidth();
     var h = dc.getHeight();
-    var m = (w < h ? w : h);
+    var m = (w < h ? w: h);
     var s = m / 240.0;
     var cx = w / 2;
     var cy = h / 2;
@@ -42,7 +42,7 @@ class View extends WatchUi.WatchFace {
       if (i == hours) {
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
       } else {
-        dc.setColor((i % 2 == 0) ? Graphics.COLOR_BLACK : Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
+        dc.setColor((i % 2 == 0) ? Graphics.COLOR_BLACK: Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
       }
       dc.fillPolygon(pts);
     }

@@ -12,7 +12,7 @@ class View extends WatchUi.WatchFace {
   function onUpdate(dc as Dc) as Void {
     var w = dc.getWidth();
     var h = dc.getHeight();
-    var m = (w < h ? w : h);
+    var m = (w < h ? w: h);
     var cx = w / 2;
     var cy = h / 2;
     var half = m / 2.0;

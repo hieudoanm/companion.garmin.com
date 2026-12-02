@@ -12,7 +12,7 @@ class View extends WatchUi.WatchFace {
   function onUpdate(dc as Dc) as Void {
     var w = dc.getWidth();
     var h = dc.getHeight();
-    var m = (w < h ? w : h);
+    var m = (w < h ? w: h);
     var s = m / 240.0;
     var cx = w / 2;
     var cy = h / 2;
@@ -27,7 +27,7 @@ class View extends WatchUi.WatchFace {
       var theta = i * 137.5 * Math.PI / 180.0;
       var x = cx + r * Math.cos(theta);
       var y = cy + r * Math.sin(theta);
-      var rad = (i == 30) ? (4.5 * s) : (3.0 * s);
+      var rad = (i == 30) ? (4.5 * s): (3.0 * s);
       if (i == 30) {
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
       } else if (i % 3 == 0) {

@@ -17,6 +17,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  apps-lint:
+    name: Apps - Lint Monkey C
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      # `monkey check` (lint + format-check for *.mc/*.jungle) ships as a
+      # prebuilt CLI in the hieudoanm/monkey `latest` release — download it
+      # rather than rebuilding the Rust workspace on every run.
+      - name: Install monkey CLI
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/monkey" \
+            https://github.com/hieudoanm/monkey/releases/download/latest/cli-monkey-x86_64-unknown-linux-gnu
+          chmod +x "$RUNNER_TEMP/monkey"
+
+      - name: Lint Monkey C sources
+        run: '"$RUNNER_TEMP/monkey" check apps/'
+
   apps-build:
     name: Apps - Build PRGs
     runs-on: ubuntu-latest

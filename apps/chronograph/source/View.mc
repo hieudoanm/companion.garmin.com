@@ -12,10 +12,10 @@ class View extends WatchUi.WatchFace {
   function onUpdate(dc as Dc) as Void {
     var w = dc.getWidth();
     var h = dc.getHeight();
-    var s = (w < h ? w : h) / 240.0;
+    var s = (w < h ? w: h) / 240.0;
     var cx = w / 2;
     var cy = h / 2;
-    var half = (w < h ? w : h) / 2.0;
+    var half = (w < h ? w: h) / 2.0;
 
     dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
     dc.clear();
@@ -29,12 +29,12 @@ class View extends WatchUi.WatchFace {
     for (var i = 0; i < 60; i++) {
       var major = (i % 5 == 0);
       var a0 = i * 6.0;
-      var rIn = major ? 88.0 : 98.0;
+      var rIn = major ? 88.0: 98.0;
       var rOut = 110.0;
       var p1 = polar(cx, cy, rIn * s, a0);
       var p2 = polar(cx, cy, rOut * s, a0);
-      dc.setPenWidth(major ? 3 : 2);
-      dc.setColor(major ? Graphics.COLOR_LT_GRAY : Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
+      dc.setPenWidth(major ? 3: 2);
+      dc.setColor(major ? Graphics.COLOR_LT_GRAY: Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
       dc.drawLine(p1[0].toNumber(), p1[1].toNumber(), p2[0].toNumber(), p2[1].toNumber());
     }
 

@@ -11,7 +11,7 @@ class View extends WatchUi.WatchFace {
   function onUpdate(dc as Dc) as Void {
     var w = dc.getWidth();
     var h = dc.getHeight();
-    var m = (w < h ? w : h);
+    var m = (w < h ? w: h);
 
     dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
     dc.clear();
@@ -47,9 +47,9 @@ class View extends WatchUi.WatchFace {
 
     for (var i = 0; i < bits; i++) {
       var on = arr[bits - 1 - i] == 1;
-      var bw = on ? slot * 0.28 : slot * 0.08;
+      var bw = on ? slot * 0.28: slot * 0.08;
       var bx = x0 + i * slot + (slot - bw) / 2.0;
-      dc.setColor(on ? Graphics.COLOR_RED : Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
+      dc.setColor(on ? Graphics.COLOR_RED: Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
       dc.fillRectangle(bx.toNumber(), y0.toNumber(), bw.toNumber(), barH.toNumber());
     }
   }
