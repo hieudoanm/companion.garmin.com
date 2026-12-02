@@ -1,0 +1,45 @@
+# Operations — fr55
+
+## Build an app locally
+
+```bash
+monkey check apps/            # lint + format-check all *.mc/*.jungle
+monkey format --write apps/   # apply formatting
+
+cd apps/<name>
+make build DEVICE=fr55 \
+  SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" \
+  DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
+make run                      # build + simulator/monkeydo
+```
+
+Requirements: Connect IQ SDK, a Garmin developer key, `monkey` CLI on PATH
+(from `hieudoanm/monkey` releases).
+
+## Landing
+
+```bash
+cd packages/landing && pnpm install && pnpm run dev   # :3000/fr55
+pnpm run build                                        # static export → out/
+```
+
+## Assets
+
+- `assets/svg-to-png.sh` — SVG → PNG previews.
+- `assets/sync-assets.sh` — sync branding into `packages/landing/public/`.
+- `packages/landing/public/watchfaces/` vendors design SVGs — re-copy
+  when designs change.
+
+## CI
+
+`.github/workflows/ci.yaml`: triggered by `apps/**`, `assets/**`,
+`packages/landing/**`, `ci/**`. Lints with `monkey check` (downloads the
+prebuilt monkey CLI from `hieudoanm/monkey` releases), builds all PRGs on
+`master`/`main`, publishes `latest` release, deploys Pages.
+
+## Debugging
+
+- Monkey C errors: `monkey check apps/` first; then `make build` for
+  compile errors; `make run` for runtime/simulator issues.
+- PRG won't sideload: check `manifest.xml` product id matches `fr55` and
+  API level compatibility.
