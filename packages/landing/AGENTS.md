@@ -45,7 +45,8 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/fr55` in production builds; `next/link` and
   metadata get it automatically, raw `<img src>` paths must include it (see the
   `LOGO`/`WATCHFACE_BASE` constants).
-- Theme is light-only via `data-theme="fr55"` on `<html>`.
+- Themes are `fr55-light`/`fr55-dark` (dark default) via `data-theme` on
+  `<html>`;.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for
   code/commands, real CLI output in demos.
