@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <rect width="1200" height="630" fill="#f8fafc"/>
   <g transform="translate(80 195) scale(0.2857)">
-  <rect width="420" height="420" fill="#7c3aed" rx="72"/>
-  <g transform="translate(99.75 84.00) scale(0.4922)" fill="#ffffff">
+  <rect width="420" height="420" fill="#AC91F5" rx="72"/>
+  <g transform="translate(99.75 84.00) scale(0.4922)" fill="#E6E8ED">
     <path d="M176 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l16 0 0 34.4C92.3 113.8 16 200 16 304c0 114.9 93.1 208 208 208s208-93.1 208-208c0-41.8-12.3-80.7-33.5-113.2l24.1-24.1c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L355.7 143c-28.1-23-62.2-38.8-99.7-44.6L256 64l16 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L224 0 176 0zm72 192l0 128c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-128c0-13.3 10.7-24 24-24s24 10.7 24 24z"/>
   </g>
 </g>
@@ -10,5 +10,5 @@
   <text x="242" y="335" font-family="Inter, Helvetica, Arial, sans-serif" font-size="32" fill="#4b5563">Connect IQ watchfaces for the Garmin Forerunner 55.</text>
   <rect x="80" y="410" width="1040" height="2" fill="#e5e7eb"/>
   <text x="82" y="470" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#6b7280">monkey c · connect iq · garmin</text>
-  <text x="82" y="520" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#7c3aed">hieudoanm.github.io/fr55/</text>
+  <text x="82" y="520" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#AC91F5">hieudoanm.github.io/fr55/</text>
 </svg>
