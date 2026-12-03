@@ -40,7 +40,7 @@ const Downloads: FC = () => (
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Download watchfaces
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="text-base-content/60 mt-3 text-lg">
             Compiled <code>.prg</code> binaries for the Garmin Forerunner 55,
             built by CI on every push to master. See the{' '}
             <Link href="/gallery/" className="text-primary">
