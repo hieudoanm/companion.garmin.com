@@ -1,7 +1,5 @@
 # 12 — Operations
 
-See [`operations.md`](operations.md) for the runbook.
-
 - **Signing:** CI uses an ephemeral openssl key — fine for sideloading.
   If apps are ever submitted to the Garmin store, sign with the real
   developer key instead.
@@ -11,3 +9,49 @@ See [`operations.md`](operations.md) for the runbook.
   Garmin updates device definitions.
 - **Rollback:** releases are rolling `latest`; pin a previous release tag
   if a bad PRG ships. Pages redeploys from `master`.
+
+---
+
+## Build an app locally
+
+```bash
+monkey check packages/apps/            # lint + format-check all *.mc/*.jungle
+monkey format --write packages/apps/   # apply formatting
+
+cd packages/apps/<name>
+make build DEVICE=fr55 \
+  SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" \
+  DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
+make run                      # build + simulator/monkeydo
+```
+
+Requirements: Connect IQ SDK, a Garmin developer key, `monkey` CLI on PATH
+(from `hieudoanm/monkey` releases).
+
+## Landing
+
+```bash
+cd packages/landing && pnpm install && pnpm run dev   # :3000/fr55
+pnpm run build                                        # static export → out/
+```
+
+## Assets
+
+- `assets/svg-to-png.sh` — SVG → PNG previews.
+- `assets/sync-assets.sh` — sync branding into `packages/landing/public/`.
+- `packages/landing/public/watchfaces/` vendors design SVGs — re-copy
+  when designs change.
+
+## CI
+
+`.github/workflows/ci.yaml`: triggered by `packages/apps/**`, `assets/**`,
+`packages/landing/**`, `ci/**`. Lints with `monkey check` (downloads the
+prebuilt monkey CLI from `hieudoanm/monkey` releases), builds all PRGs on
+`master`/`main`, publishes `latest` release, deploys Pages.
+
+## Debugging
+
+- Monkey C errors: `monkey check packages/apps/` first; then `make build` for
+  compile errors; `make run` for runtime/simulator issues.
+- PRG won't sideload: check `manifest.xml` product id matches `fr55` and
+  API level compatibility.
