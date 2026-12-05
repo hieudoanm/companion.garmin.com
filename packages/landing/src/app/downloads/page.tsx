@@ -10,8 +10,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/downloads/' },
 };
 
-const RELEASES = 'https://github.com/hieudoanm/fr55/releases/latest/download';
-const RELEASE_PAGE = 'https://github.com/hieudoanm/fr55/releases/latest';
+const RELEASES =
+  'https://github.com/hieudoanm/companion.garmin.com/releases/latest/download';
+const RELEASE_PAGE =
+  'https://github.com/hieudoanm/companion.garmin.com/releases/latest';
 
 const WATCHFACES = [
   'barcode',
@@ -58,7 +60,7 @@ const Downloads: FC = () => (
           {WATCHFACES.map((slug) => (
             <a
               key={slug}
-              href={`${RELEASES}/fr55-${slug}.prg`}
+              href={`${RELEASES}/garmin-${slug}.prg`}
               download
               className="card border-base-300 bg-base-100 hover:border-primary flex items-center justify-between gap-2 border p-4 transition-colors">
               <span className="text-base-content text-sm font-semibold">
@@ -78,7 +80,7 @@ const Downloads: FC = () => (
             file into the <code>GARMIN/APPS</code> folder, then eject safely:
           </p>
           <pre className="bg-base-300 overflow-x-auto rounded-lg p-4 font-mono text-sm">
-            <code>{`cp fr55-hands.prg /Volumes/GARMIN/APPS/
+            <code>{`cp garmin-hands.prg /Volumes/GARMIN/APPS/
 # safely eject, then pick the watchface in watch settings`}</code>
           </pre>
           <p className="text-base-content/60 mt-4 text-sm">

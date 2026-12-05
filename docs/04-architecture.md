@@ -4,7 +4,7 @@
   (`manifest.xml`, `monkey.jungle`, `resources/`, `source/`, `Makefile`)
   and maps to a design in `assets/design/svg/`. Apps do not share code.
 - **`packages/landing`** — Next.js static-export site + docs → GitHub
-  Pages at `/fr55` (`basePath`/`assetPrefix` required in production).
+  Pages at `/companion.garmin.com` (`basePath`/`assetPrefix` required in production).
 - **`assets/`** — canonical design SVGs; `svg-to-png.sh` renders PNGs;
   `sync-assets.sh` syncs branding into the landing `public/`.
 - **`.github/workflows/ci.yaml`** — `monkey check` lint (monkey CLI binary
@@ -18,7 +18,7 @@
 ## Layout
 
 ```
-fr55/
+companion.garmin.com/
 ├── packages/apps/<name>/           # self-contained Connect IQ app
 │   ├── manifest.xml       # product/permissions/API level
 │   ├── monkey.jungle      # project file list
@@ -57,4 +57,4 @@ assets/design/svg/<name>.svg ──design──► packages/apps/<name>/source/*
 - **Ephemeral CI signing:** throwaway openssl key per run — sideloading
   doesn't need a stable signature.
 - **Static landing:** same shared-molecule Next.js pattern as other
-  `hieudoanm/*` repos; `basePath: /fr55` in production.
+  `hieudoanm/*` repos; `basePath: /companion.garmin.com` in production.

@@ -1,7 +1,7 @@
-# fr55 documentation
+# companion.garmin.com documentation
 
-**fr55** is a collection of Connect IQ watchface apps for the **Garmin
-Forerunner 55** (`fr55`, 240×240 MIP display), written in Monkey C.
+**companion.garmin.com** is a collection of Connect IQ watchface apps for the
+**Garmin Forerunner 55** (`fr55`, 240×240 MIP display), written in Monkey C.
 
 ## What's inside
 

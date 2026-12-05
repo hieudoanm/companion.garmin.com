@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
 
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under //fr55/
-  basePath: NODE_ENV === 'production' ? '/fr55' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/fr55' : '',
+  // GitHub Pages project site lives under //companion.garmin.com/
+  basePath: NODE_ENV === 'production' ? '/companion.garmin.com' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/companion.garmin.com' : '',
   images: { unoptimized: true },
 };
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/fr55';
+const GITHUB = 'https://github.com/hieudoanm/companion.garmin.com';
 
 const FEATURES: Feature[] = [
   {
@@ -89,7 +89,7 @@ const STEPS = [
   {
     title: 'Clone the repo',
     body: 'Each watchface lives in its own directory under packages/apps/ with a Makefile, manifest, and Monkey C sources.',
-    snippet: 'git clone https://github.com/hieudoanm/fr55.git',
+    snippet: 'git clone https://github.com/hieudoanm/companion.garmin.com.git',
   },
   {
     title: 'Build with the SDK',

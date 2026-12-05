@@ -1,7 +1,7 @@
 # Landing page
 
-Static landing page + documentation site for the FR55 watchfaces, deployed to
-GitHub Pages at `https://hieudoanm.github.io/fr55/`.
+Static landing page + documentation site for companion.garmin.com, deployed to
+GitHub Pages at `https://hieudoanm.github.io/companion.garmin.com/`.
 
 ## Contents
 
@@ -10,7 +10,7 @@ GitHub Pages at `https://hieudoanm.github.io/fr55/`.
 - `src/components/molecules/` — shared components (`Navbar`, `Hero`, `Features`,
   `CTA`, `Footer`, `SectionHead`, `Terminal`, `DocsSearch`).
 - `public/` — `favicon.*`, `logo.*`, `og.png`, `robots.txt`, `sitemap.xml`,
-  `humans.txt`, `llms.txt`, served under `/fr55/` in production.
+  `humans.txt`, `llms.txt`, served under `/companion.garmin.com/` in production.
 - `public/watchfaces/*.svg` — vendored copies of `assets/design/svg/*.svg` from
   the repo root, used by the gallery. Re-copy them if the watchface designs
   change.
@@ -29,11 +29,12 @@ pnpm run typecheck
 ## Deployment
 
 `.github/workflows/ci.yaml` uploads `out/` via `actions/upload-pages-artifact`
-on pushes to `master` (`basePath`/`assetPrefix` are `/fr55` in production).
+on pushes to `master` (`basePath`/`assetPrefix` are `/companion.garmin.com` in
+production).
 
 ## Conventions
 
 - `output: "export"` must stay — no server features or API routes.
-- Raw `<img src>` paths must include the `/fr55` prefix in production (see the
-  `LOGO` constant in `layout.tsx`).
+- Raw `<img src>` paths must include the `/companion.garmin.com` prefix in
+  production (see the `LOGO` constant in `layout.tsx`).
 - See `AGENTS.md` in this directory for agent-facing conventions.

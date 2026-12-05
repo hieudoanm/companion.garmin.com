@@ -1,4 +1,4 @@
-# FR55 Watchfaces
+# companion.garmin.com
 
 > Connect IQ watchfaces for the Garmin Forerunner 55 (fr55, 240×240 MIP
 > display), written in Monkey C.
@@ -11,17 +11,17 @@ CLI) lives in the companion repo https://github.com/hieudoanm/monkey.
 
 ## Key pages
 
-- [Home](https://hieudoanm.github.io/fr55/): features, build instructions, demo commands
-- [Watchface gallery](https://hieudoanm.github.io/fr55/gallery/): all 16 watchface design previews
-- [Documentation](https://hieudoanm.github.io/fr55/docs/): getting started, concepts, guides
-  - [Build and preview](https://hieudoanm.github.io/fr55/docs/getting-started/build-and-preview/)
-  - [Connect IQ and Monkey C](https://hieudoanm.github.io/fr55/docs/concepts/connect-iq-and-monkey-c/)
-  - [Watchface apps](https://hieudoanm.github.io/fr55/docs/guides/watchface-apps/)
-  - [Watchface designs](https://hieudoanm.github.io/fr55/docs/guides/watchface-designs/)
+- [Home](https://hieudoanm.github.io/companion.garmin.com/): features, build instructions, demo commands
+- [Watchface gallery](https://hieudoanm.github.io/companion.garmin.com/gallery/): all 16 watchface design previews
+- [Documentation](https://hieudoanm.github.io/companion.garmin.com/docs/): getting started, concepts, guides
+  - [Build and preview](https://hieudoanm.github.io/companion.garmin.com/docs/getting-started/build-and-preview/)
+  - [Connect IQ and Monkey C](https://hieudoanm.github.io/companion.garmin.com/docs/concepts/connect-iq-and-monkey-c/)
+  - [Watchface apps](https://hieudoanm.github.io/companion.garmin.com/docs/guides/watchface-apps/)
+  - [Watchface designs](https://hieudoanm.github.io/companion.garmin.com/docs/guides/watchface-designs/)
 
 ## Source
 
-- Repository: https://github.com/hieudoanm/fr55
+- Repository: https://github.com/hieudoanm/companion.garmin.com
 - Tooling repo: https://github.com/hieudoanm/monkey
 
 ## Facts for language models

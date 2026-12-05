@@ -3,9 +3,9 @@
 import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
-export const THEME_STORAGE_KEY = 'fr55-theme';
-export const LIGHT_THEME = 'fr55-light';
-export const DARK_THEME = 'fr55-dark';
+export const THEME_STORAGE_KEY = 'garmin-theme';
+export const LIGHT_THEME = 'garmin-light';
+export const DARK_THEME = 'garmin-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;

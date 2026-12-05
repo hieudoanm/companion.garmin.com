@@ -1,7 +1,7 @@
 /* TEAM */
-Project: FR55 Watchfaces
-Site: https://hieudoanm.github.io/fr55/
-Source: https://github.com/hieudoanm/fr55
+Project: companion.garmin.com
+Site: https://hieudoanm.github.io/companion.garmin.com/
+Source: https://github.com/hieudoanm/companion.garmin.com
 
 /* SITE */
 Last update: 2026/11/08

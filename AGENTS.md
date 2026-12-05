@@ -50,7 +50,7 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
 - Do not claim an app build/run succeeded unless you actually ran it in an
   environment with the required SDK/key.
 - `output: "export"` must stay in the landing `next.config.ts`; `basePath`/
-  `assetPrefix` are `/fr55` in production.
+  `assetPrefix` are `/companion.garmin.com` in production.
 - CI is triggered by changes under `packages/apps/**`, `assets/**`,
   `packages/landing/**`, `ci/**`, and workflow dispatch. Every run lints
   `packages/apps/` with `monkey check` (CI downloads the prebuilt

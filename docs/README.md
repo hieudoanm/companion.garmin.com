@@ -1,4 +1,4 @@
-# fr55 — Product Specification
+# companion.garmin.com — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap

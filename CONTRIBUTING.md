@@ -22,8 +22,8 @@ companion repo `hieudoanm/monkey`.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/fr55.git
-cd fr55
+git clone https://github.com/hieudoanm/companion.garmin.com.git
+cd companion.garmin.com
 ```
 
 Landing page dependencies:

@@ -1,10 +1,10 @@
 # AGENTS.md — packages/landing
 
 Next.js 16 (App Router) static-export landing page + docs site, deployed to
-GitHub Pages at `https://hieudoanm.github.io/fr55/` (project site —
-`basePath: "/fr55"`, `assetPrefix` likewise in production). Content is
-watchface-focused: the four `packages/apps/` faces, the 16-design gallery, and
-docs.
+GitHub Pages at `https://hieudoanm.github.io/companion.garmin.com/` (project
+site — `basePath: "/companion.garmin.com"`, `assetPrefix` likewise in
+production). Content is watchface-focused: the four `packages/apps/` faces, the
+16-design gallery, and docs.
 
 ## Commands
 
@@ -32,7 +32,8 @@ pnpm run typecheck
 - `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `fr55` light
   theme.
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`, `robots.txt`,
-  `sitemap.xml`, `humans.txt`, `llms.txt`, served under `/fr55/` in production.
+  `sitemap.xml`, `humans.txt`, `llms.txt`, served under `/companion.garmin.com/`
+  in production.
 - `public/watchfaces/*.svg` — vendored copies of `assets/design/svg/*.svg` from
   the repo root, used by the gallery. Re-copy them if the watchface designs
   change (and update `public/sitemap.xml` when docs pages are added/removed).
@@ -42,10 +43,10 @@ pnpm run typecheck
 
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features or API routes.
-- `basePath`/`assetPrefix` are `/fr55` in production builds; `next/link` and
-  metadata get it automatically, raw `<img src>` paths must include it (see the
-  `LOGO`/`WATCHFACE_BASE` constants).
-- Themes are `fr55-light`/`fr55-dark` (dark default) via `data-theme` on
+- `basePath`/`assetPrefix` are `/companion.garmin.com` in production builds;
+  `next/link` and metadata get it automatically, raw `<img src>` paths must
+  include it (see the `LOGO`/`WATCHFACE_BASE` constants).
+- Themes are `garmin-light`/`garmin-dark` (dark default) via `data-theme` on
   `<html>`;.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for

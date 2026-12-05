@@ -31,7 +31,7 @@ Requirements: Connect IQ SDK, a Garmin developer key, `monkey` CLI on PATH
 ## Landing
 
 ```bash
-cd packages/landing && pnpm install && pnpm run dev   # :3000/fr55
+cd packages/landing && pnpm install && pnpm run dev   # :3000/companion.garmin.com
 pnpm run build                                        # static export → out/
 ```
 

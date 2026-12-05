@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hieudoanm.github.io/fr55/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/fr55/gallery/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/gallery/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/fr55/docs/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/docs/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/fr55/docs/getting-started/build-and-preview/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/docs/getting-started/build-and-preview/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/fr55/docs/concepts/connect-iq-and-monkey-c/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/docs/concepts/connect-iq-and-monkey-c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/fr55/docs/guides/watchface-designs/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/docs/guides/watchface-designs/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hieudoanm.github.io/fr55/docs/guides/watchface-apps/</loc>
+    <loc>https://hieudoanm.github.io/companion.garmin.com/docs/guides/watchface-apps/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

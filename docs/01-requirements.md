@@ -10,7 +10,7 @@
   and `*.jungle` changes.
 - **FR-4** CI builds every app into a signed `.prg` and publishes them to
   the rolling `latest` GitHub release on `master`/`main`.
-- **FR-5** Landing site deploys to GitHub Pages (`/fr55`) with app docs.
+- **FR-5** Landing site deploys to GitHub Pages (`/companion.garmin.com`) with app docs.
 - **FR-6** Design previews generated from `assets/design/svg` via
   `assets/svg-to-png.sh`; `sync-assets.sh` syncs branding.
 

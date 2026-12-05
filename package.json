@@ -1,5 +1,5 @@
 {
-  "name": "@fr55/workspace",
+  "name": "@companion.garmin.com/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Connect IQ watchfaces for the Garmin Forerunner 55",

@@ -7,7 +7,7 @@ Sixteen buildable Connect IQ watchface apps for the **Garmin Forerunner 55**
 
 Every app implements one of the designs previewed in
 [`../assets/design/svg/`](../assets/design/svg/) and showcased in the
-[site gallery](https://hieudoanm.github.io/fr55/gallery/).
+[site gallery](https://hieudoanm.github.io/companion.garmin.com/gallery/).
 
 ## Apps
 

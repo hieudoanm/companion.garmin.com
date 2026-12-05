@@ -8,19 +8,21 @@ export const metadata: Metadata = {
     'Watchface design previews for the Forerunner 55 — analog, minimal, maximal, world clock, chronograph, progress rings, binary, and dot-matrix concepts.',
   alternates: { canonical: '/gallery/' },
   openGraph: {
-    title: 'Watchface Gallery — FR55',
+    title: 'Watchface Gallery — companion.garmin.com',
     description:
       '16 watchface design previews for the Garmin Forerunner 55 — analog, minimal, maximal, world clock, chronograph, progress rings, binary, and dot-matrix concepts.',
-    url: 'https://hieudoanm.github.io/fr55/gallery/',
+    url: 'https://hieudoanm.github.io/companion.garmin.com/gallery/',
     images: ['/og.png'],
   },
 };
 
 const WATCHFACE_BASE =
-  process.env.NODE_ENV === 'production' ? '/fr55/watchfaces' : '/watchfaces';
+  process.env.NODE_ENV === 'production'
+    ? '/companion.garmin.com/watchfaces'
+    : '/watchfaces';
 
 const RELEASE_BASE =
-  'https://github.com/hieudoanm/fr55/releases/download/latest';
+  'https://github.com/hieudoanm/companion.garmin.com/releases/download/latest';
 
 interface Watchface {
   name: string;
@@ -156,7 +158,7 @@ const WatchfaceCard: FC<{ watchface: Watchface }> = ({ watchface }) => (
     </h2>
     <p className="text-base-content/60 m-0 text-sm">{watchface.description}</p>
     <a
-      href={`${RELEASE_BASE}/fr55-${watchface.slug}.prg`}
+      href={`${RELEASE_BASE}/garmin-${watchface.slug}.prg`}
       className="btn btn-outline btn-sm mt-4"
       download>
       Download .prg

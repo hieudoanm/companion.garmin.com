@@ -1,12 +1,12 @@
-# fr55
+# companion.garmin.com
 
-[![CI](https://github.com/hieudoanm/fr55/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/fr55/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.garmin.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.garmin.com/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `garmin`, `connect-iq`, `monkey-c`, `watchface`
 
-![fr55 — Connect IQ watchfaces for the Garmin Forerunner 55](assets/branding/png/og.png)
+![companion.garmin.com — Connect IQ watchfaces for the Garmin Forerunner 55](assets/branding/png/og.png)
 
-**Live demo:** <https://hieudoanm.github.io/fr55/>
+**Live demo:** <https://hieudoanm.github.io/companion.garmin.com/>
 
 Connect IQ watchfaces for the **Garmin Forerunner 55** (`fr55`, 240×240 MIP), written in Monkey C.
 
@@ -69,8 +69,8 @@ vendors the SVGs for the site.
 
 `.github/workflows/ci.yaml` runs for changes under `packages/apps/**`, `assets/**`, `packages/landing/**`, `ci/**`, and on workflow dispatch. On pushes to `master`, it:
 
-- builds every app in `packages/apps/` into a signed `fr55-*.prg` with the Connect IQ SDK and publishes them to the rolling `latest` GitHub release (notes: [`RELEASE.md`](RELEASE.md)) — CI generates a throwaway signing key, so no secrets are needed
-- builds the landing page and deploys it to GitHub Pages at <https://hieudoanm.github.io/fr55/>
+- builds every app in `packages/apps/` into a signed `garmin-*.prg` with the Connect IQ SDK and publishes them to the rolling `latest` GitHub release (notes: [`RELEASE.md`](RELEASE.md)) — CI generates a throwaway signing key, so no secrets are needed
+- builds the landing page and deploys it to GitHub Pages at <https://hieudoanm.github.io/companion.garmin.com/>
 
 ## Device notes
 
