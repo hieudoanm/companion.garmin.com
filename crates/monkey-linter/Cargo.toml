@@ -1,0 +1,12 @@
+[package]
+name = "monkey-linter"
+version = "0.0.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Lint rules for Monkey C source"
+
+[dependencies]
+monkey-core = { path = "../monkey-core" }
+monkey-parser = { path = "../monkey-parser" }
+monkey-syntax = { path = "../monkey-syntax" }

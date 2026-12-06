@@ -17,20 +17,24 @@ Connect IQ watchfaces for the **Garmin Forerunner 55** (`fr55`, 240×240 MIP), w
 - **[`packages/apps/`](packages/apps/)** — 16 buildable Connect IQ watchface apps. Each app has its own `manifest.xml`, `monkey.jungle`, `resources/`, `App.mc`, and `View.mc` so it can be built/run independently — see [`packages/apps/README.md`](packages/apps/README.md) for the full list.
 - **[`packages/landing/`](packages/landing/)** — static landing page and documentation site deployed to GitHub Pages.
 - **[`assets/`](assets/)** — design previews (`assets/design/svg|png`, 16 watchface concepts) and branding (`assets/branding/`).
-- **[`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)** — builds all watchface apps into `.prg` files, publishes them to a rolling `latest` GitHub release, and deploys the landing page to GitHub Pages on `master`.
+- **[`crates/`](crates/)** — Rust workspace with the `monkey-*` Monkey C toolchain (`monkey` CLI: lint/format/check/parse/lsp/mcp).
+- **[`packages/extensions/`](packages/extensions/)** — editor integrations: VS Code, Zed, and JetBrains plugins for Monkey C/Jungle.
+- **[`scripts/`](scripts/)** — `install.sh` installs the `monkey` CLI and editor extensions from the latest GitHub release.
+- **[`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)** — lints Monkey C sources, builds the toolchain + extensions, builds all watchface apps into `.prg` files, and publishes everything to a rolling `latest` GitHub release; also deploys the landing page to GitHub Pages on `master`.
 - **[`ci/devices/`](ci/devices/)** — vendored Connect IQ `fr55` device files for CI builds.
-
-Monkey C editor tooling (VS Code/Zed extensions, `monkey` CLI) lives in the companion repo: <https://github.com/hieudoanm/monkey>.
 
 ## Repository layout
 
 ```text
 .
-├── .github/workflows/ci.yaml   # build landing + deploy to GitHub Pages
-├── packages/apps/                       # 16 buildable Connect IQ watchface apps
-├── assets/                     # design previews, logos, OG images, svg-to-png.sh
-└── packages/
-    └── landing/                # GitHub Pages landing page + docs
+├── .github/workflows/ci.yaml   # CI: toolchain + extensions + apps + Pages deploy
+├── crates/                             # monkey-* Rust workspace (monkey CLI)
+├── packages/
+│   ├── apps/                           # 16 buildable Connect IQ watchface apps
+│   ├── extensions/editors/             # VS Code / Zed / JetBrains extensions
+│   └── landing/                        # GitHub Pages landing page + docs
+├── scripts/                            # install.sh / install-local.sh
+└── assets/                             # design previews, logos, OG images
 ```
 
 ## Build and preview an app
@@ -80,9 +84,12 @@ vendors the SVGs for the site.
 
 ## Contributing
 
-Monkey C formatting/linting uses the `monkey` CLI from the companion repo
-<https://github.com/hieudoanm/monkey> (`monkey check packages/apps/` must pass before
-`.mc` edits are done; `monkey format --write packages/apps/` applies formatting). App
+Monkey C formatting/linting uses the `monkey` CLI built from [`crates/`](crates/)
+in this repo (`cargo build --release -p monkey-cli`, then
+`monkey check packages/apps/` must pass before `.mc` edits are done;
+`monkey format --write packages/apps/` applies formatting). Prebuilt binaries
+and editor extensions are on the [latest release](https://github.com/hieudoanm/companion.garmin.com/releases/tag/latest)
+— `scripts/install.sh` installs them. App
 builds require the Connect IQ SDK and a developer key — see
 [`AGENTS.md`](AGENTS.md). Please read [`CONTRIBUTING.md`](CONTRIBUTING.md)
 first.

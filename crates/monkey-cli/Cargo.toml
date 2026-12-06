@@ -1,0 +1,25 @@
+[package]
+name = "monkey-cli"
+version = "0.0.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "monkey — Monkey C toolchain CLI (format, lint, check)"
+
+[[bin]]
+name = "monkey"
+path = "src/main.rs"
+
+[dependencies]
+monkey-core = { path = "../monkey-core" }
+monkey-formatter = { path = "../monkey-formatter" }
+monkey-linter = { path = "../monkey-linter" }
+monkey-lsp = { path = "../monkey-lsp" }
+monkey-mcp = { path = "../monkey-mcp" }
+monkey-parser = { path = "../monkey-parser" }
+monkey-project = { path = "../monkey-project" }
+monkey-sdk = { path = "../monkey-sdk" }
+monkey-syntax = { path = "../monkey-syntax" }
+
+[dev-dependencies]
+tempfile = "=3.27.0"

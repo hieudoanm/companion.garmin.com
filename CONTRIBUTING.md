@@ -7,15 +7,16 @@ Thanks for contributing to the Forerunner 55 Connect IQ watchface repo.
 This repo contains:
 
 - `packages/apps/*` — buildable Connect IQ watchface apps (Monkey C).
+- `crates/*` — Rust workspace with the `monkey-*` toolchain (`monkey` CLI).
+- `packages/extensions/editors/*` — VS Code, Zed, and JetBrains editor
+  extensions for Monkey C/Jungle.
 - `packages/landing` — static landing page + docs deployed to GitHub Pages.
 - `assets/*` — design previews, logos, and OG assets.
 
-Monkey C editor tooling (VS Code/Zed extensions, `monkey` CLI) lives in the
-companion repo `hieudoanm/monkey`.
-
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) for the landing page.
+- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) for the landing page and editor extensions.
+- [Rust](https://rustup.rs/) for the `monkey` CLI toolchain (`crates/`).
 - [Garmin Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and a developer key for building/running watchface apps.
 - `monkeyc`/`monkeydo`/simulator access as needed for Connect IQ workflows.
 
@@ -53,8 +54,10 @@ make build DEVICE=fr55 SDK="/path/to/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="/path/
 
 Keep changes focused, preserve the Forerunner 55 (`fr55`) target unless intentionally expanding device support, and check manifests when adding products/permissions.
 
-Monkey C formatting/linting uses the `monkey` CLI (from `hieudoanm/monkey`,
-on PATH): `monkey check packages/apps/` and `monkey format --write packages/apps/`.
+Monkey C formatting/linting uses the `monkey` CLI built from `crates/` in this
+repo (`cargo build --release -p monkey-cli`; prebuilt binaries are on the
+latest release, `scripts/install.sh` installs them):
+`monkey check packages/apps/` and `monkey format --write packages/apps/`.
 
 ## Landing page (`packages/landing`)
 
@@ -69,7 +72,7 @@ pnpm run build
 
 ## CI
 
-`.github/workflows/ci.yaml` runs for changes under `packages/apps/**`, `assets/**`, `packages/landing/**`, and workflow dispatch. It builds the landing page and deploys it to GitHub Pages on pushes to `master`/`main`.
+`.github/workflows/ci.yaml` lints Monkey C sources with `monkey check` (CLI built from `crates/`), runs the toolchain quality jobs (fmt/clippy/tests/coverage), builds the CLI binaries and editor extensions, builds the landing page, builds all watchface PRGs on pushes to `master`/`main`, and publishes everything to the rolling `latest` release; it also deploys the landing page to GitHub Pages.
 
 ## Pull requests
 

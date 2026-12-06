@@ -1,7 +1,12 @@
 ## companion.garmin.com — latest build
 
 Compiled Connect IQ watchface apps (`.prg`) for the **Garmin Forerunner 55**
-(`fr55`, 240×240 MIP), built from `master` with the Connect IQ SDK.
+(`fr55`, 240×240 MIP), built from `master` with the Connect IQ SDK, plus the
+**Monkey C toolchain**: `cli-monkey-*` binaries (Linux/macOS ARM64+Intel/Windows)
+and editor extensions (`extension-vscode-monkey-c.vsix`,
+`extension-zed-monkey-c.tar.gz`, `extension-jetbrains-monkey-c-*.zip`).
+
+Install everything with `scripts/install.sh` from this repo.
 
 ### Apps
 
@@ -41,8 +46,22 @@ make build DEVICE=fr55 \
   DEVELOPER_KEY="/path/to/developer_key.der"
 ```
 
+### Monkey C toolchain
+
+- `cli-monkey-x86_64-unknown-linux-gnu`, `cli-monkey-aarch64-apple-darwin`,
+  `cli-monkey-x86_64-apple-darwin`, `cli-monkey-x86_64-pc-windows-msvc.exe` —
+  the `monkey` CLI (`check`, `lint`, `format`, `lsp`, `mcp`, …). Source:
+  [`crates/`](https://github.com/hieudoanm/companion.garmin.com/tree/master/crates).
+- `extension-vscode-monkey-c.vsix` — VS Code extension
+  ([`packages/extensions/editors/vscode`](https://github.com/hieudoanm/companion.garmin.com/tree/master/packages/extensions/editors/vscode)).
+- `extension-zed-monkey-c.tar.gz` — Zed extension source
+  ([`packages/extensions/editors/zed`](https://github.com/hieudoanm/companion.garmin.com/tree/master/packages/extensions/editors/zed)).
+- `extension-jetbrains-monkey-c-*.zip` — JetBrains plugin
+  ([`packages/extensions/editors/jetbrains`](https://github.com/hieudoanm/companion.garmin.com/tree/master/packages/extensions/editors/jetbrains)).
+
 ### Documentation
 
 - [Repo README](https://github.com/hieudoanm/companion.garmin.com#readme)
 - [Site & docs](https://hieudoanm.github.io/companion.garmin.com/)
 - [Watchface gallery](https://hieudoanm.github.io/companion.garmin.com/gallery/)
+- [Monkey C toolchain docs](https://hieudoanm.github.io/monkey/)

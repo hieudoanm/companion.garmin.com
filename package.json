@@ -2,11 +2,14 @@
   "name": "@companion.garmin.com/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Connect IQ watchfaces for the Garmin Forerunner 55",
+  "description": "Garmin Connect IQ watchfaces for the Forerunner 55 plus the Monkey C toolchain and editor extensions",
   "keywords": [
     "garmin",
     "forerunner",
-    "55"
+    "55",
+    "connect-iq",
+    "monkey-c",
+    "toolchain"
   ],
   "license": "MIT",
   "author": {
@@ -35,6 +38,7 @@
     "turbo": "2.11.13"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write"
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write",
+    "!(vendor)/**/*.rs": "rustfmt --edition 2024"
   }
 }

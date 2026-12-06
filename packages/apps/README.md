@@ -51,7 +51,7 @@ Each app follows the same shape:
 - Heart rate (`Activity.getActivityInfo().currentHeartRate`) may be `null`;
   keep safe fallbacks.
 - Formatting/linting: `monkey check apps/` and `monkey format --write apps/`
-  (the `monkey` CLI from `hieudoanm/monkey`, on PATH).
+  (the `monkey` CLI built from `crates/` in this repo, on PATH).
 
 ## Build / runtime preview
 

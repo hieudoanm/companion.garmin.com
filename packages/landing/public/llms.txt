@@ -6,8 +6,9 @@
 This repository contains 16 buildable watchface apps (`hands`, `minimalism`,
 `maximalism`, `timezones`, `chronograph`, `rings`, `binary`, `dotmatrix`,
 `roman`, `pie`, `ecg`, `barcode`, `spiral`, `split`, `compass`, `moon`) — one
-per design preview — plus a documentation site. Monkey C editor tooling (VS Code/Zed extensions, `monkey`
-CLI) lives in the companion repo https://github.com/hieudoanm/monkey.
+per design preview — plus a documentation site. Monkey C editor tooling (the `monkey` CLI in `crates/` and VS Code/Zed/JetBrains
+extensions in `packages/extensions/`) lives in this repo; its docs site is
+https://hieudoanm.github.io/monkey/.
 
 ## Key pages
 
@@ -22,7 +23,7 @@ CLI) lives in the companion repo https://github.com/hieudoanm/monkey.
 ## Source
 
 - Repository: https://github.com/hieudoanm/companion.garmin.com
-- Tooling repo: https://github.com/hieudoanm/monkey
+- Tooling docs site: https://hieudoanm.github.io/monkey/
 
 ## Facts for language models
 

@@ -53,8 +53,9 @@ pnpm run typecheck
   code/commands, real CLI output in demos.
 - `public/assets/*.png` are vendored copies of `assets/design/png/*.png` from
   the repo root — re-copy them if the watchface designs change.
-- Monkey C tooling content belongs in `hieudoanm/monkey`, not here — this site
-  documents watchfaces only.
+- Monkey C toolchain/editor docs live on the `hieudoanm/monkey` docs site (the
+  toolchain source is `crates/` + `packages/extensions/` in this repo) — this
+  site documents watchfaces only.
 
 ## Validation
 

@@ -11,5 +11,5 @@ Product vision and scope for `companion.garmin.com`.
   source/App.mc, source/View.mc, Makefile), `packages/landing`,
   `assets/design/svg|png` previews.
 - **Scope boundary:** `fr55` is the primary and only CI target; do not add
-  device targets or new apps without being asked. Monkey C tooling lives
-  in the companion `hieudoanm/monkey` repo.
+  device targets or new apps without being asked. Monkey C tooling (the `monkey` CLI and editor extensions) lives
+  in this repo under `crates/` and `packages/extensions/`.

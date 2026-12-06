@@ -26,7 +26,7 @@ make run                      # build + simulator/monkeydo
 ```
 
 Requirements: Connect IQ SDK, a Garmin developer key, `monkey` CLI on PATH
-(from `hieudoanm/monkey` releases).
+(built from `crates/` in this repo or installed from its releases).
 
 ## Landing
 
@@ -44,10 +44,12 @@ pnpm run build                                        # static export → out/
 
 ## CI
 
-`.github/workflows/ci.yaml`: triggered by `packages/apps/**`, `assets/**`,
-`packages/landing/**`, `ci/**`. Lints with `monkey check` (downloads the
-prebuilt monkey CLI from `hieudoanm/monkey` releases), builds all PRGs on
-`master`/`main`, publishes `latest` release, deploys Pages.
+`.github/workflows/ci.yaml`: runs on pushes/PRs to `master` and workflow
+dispatch. Lints `packages/apps/` with `monkey check` (builds the `monkey` CLI
+from `crates/` in CI), runs toolchain quality jobs (fmt/clippy/tests/coverage)
+and extension builds, builds all PRGs on `master`/`main`, publishes the
+`latest` release (PRGs + `cli-monkey-*` binaries + extension artifacts), and
+deploys Pages.
 
 ## Debugging
 

@@ -27,7 +27,7 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
 ## Conventions
 
 - Primary target is `fr55`; keep geometry device-size aware (`dc.getWidth/Height`).
-- After `.mc` changes, run `monkey check apps/` and `monkey format --write apps/` (the `monkey` CLI from `hieudoanm/monkey`, on PATH).
+- After `.mc` changes, run `monkey check apps/` and `monkey format --write apps/` (the `monkey` CLI built from `crates/` in this repo, on PATH).
 - Do not commit `bin/`, local SDK paths, or developer keys.
 
 ## Validation

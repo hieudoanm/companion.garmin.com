@@ -9,8 +9,9 @@
 - **`assets/design/svg/`** — 16 watchface design previews.
 - **`packages/landing/`** — this site, deployed to GitHub Pages.
 
-Editor tooling for Monkey C (VS Code/Zed extensions, `monkey` CLI) lives in the
-companion repo `hieudoanm/monkey`.
+Editor tooling for Monkey C (the `monkey` CLI in `crates/` and the VS
+Code/Zed/JetBrains extensions in `packages/extensions/`) lives in this repo; its
+docs site is <https://hieudoanm.github.io/monkey/>.
 
 ## Sections
 
