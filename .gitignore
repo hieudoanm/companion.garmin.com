@@ -48,3 +48,6 @@ node_modules
 
 # Rust build output
 /target/
+
+# tracers
+.tracers/cache/
