@@ -1,6 +1,6 @@
 # 00 — Overview
 
-Product vision and scope for `companion.garmin.com`.
+Product vision and scope for Garmin Companion.
 
 - **What it is:** a collection of 16 Connect IQ watchface apps for the
   Garmin Forerunner 55 (240×240 MIP monochrome display), each a

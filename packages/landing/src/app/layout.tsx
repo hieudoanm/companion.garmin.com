@@ -29,8 +29,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/companion.garmin.com/'),
   title: {
-    default: 'companion.garmin.com',
-    template: '%s — companion.garmin.com',
+    default: 'Garmin Companion',
+    template: '%s — Garmin Companion',
   },
   description: DESCRIPTION,
   keywords: [
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'hieudoan', url: GITHUB }],
   category: 'electronics',
   openGraph: {
-    siteName: 'companion.garmin.com',
+    siteName: 'Garmin Companion',
     type: 'website',
-    title: 'companion.garmin.com',
+    title: 'Garmin Companion',
     description: DESCRIPTION,
     url: 'https://hieudoanm.github.io/companion.garmin.com/',
     images: ['/og.png'],
@@ -67,13 +67,13 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'companion.garmin.com',
+      name: 'Garmin Companion',
       url: 'https://hieudoanm.github.io/companion.garmin.com/',
       description: DESCRIPTION,
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'companion.garmin.com',
+      name: 'Garmin Companion',
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'Garmin Connect IQ',
       description: DESCRIPTION,
@@ -101,14 +101,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="companion.garmin.com"
+        name="Garmin Companion"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="companion.garmin.com"
+        name="Garmin Companion"
         tagline="Connect IQ watchfaces for Garmin Forerunner 55"
         githubUrl={GITHUB}
       />

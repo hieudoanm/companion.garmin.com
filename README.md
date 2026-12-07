@@ -1,10 +1,10 @@
-# companion.garmin.com
+# Garmin Companion
 
 [![CI](https://github.com/hieudoanm/companion.garmin.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.garmin.com/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `garmin`, `connect-iq`, `monkey-c`, `watchface`
 
-![companion.garmin.com — Connect IQ watchfaces for the Garmin Forerunner 55](assets/branding/png/og.png)
+![Garmin Companion — Connect IQ watchfaces for the Garmin Forerunner 55](assets/branding/png/og.png)
 
 **Live demo:** <https://hieudoanm.github.io/companion.garmin.com/>
 

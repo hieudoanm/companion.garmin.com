@@ -1,6 +1,6 @@
 # Landing page
 
-Static landing page + documentation site for companion.garmin.com, deployed to
+Static landing page + documentation site for Garmin Companion, deployed to
 GitHub Pages at `https://hieudoanm.github.io/companion.garmin.com/`.
 
 ## Contents

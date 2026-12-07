@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     'Watchface design previews for the Forerunner 55 — analog, minimal, maximal, world clock, chronograph, progress rings, binary, and dot-matrix concepts.',
   alternates: { canonical: '/gallery/' },
   openGraph: {
-    title: 'Watchface Gallery — companion.garmin.com',
+    title: 'Watchface Gallery — Garmin Companion',
     description:
       '16 watchface design previews for the Garmin Forerunner 55 — analog, minimal, maximal, world clock, chronograph, progress rings, binary, and dot-matrix concepts.',
     url: 'https://hieudoanm.github.io/companion.garmin.com/gallery/',

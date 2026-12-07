@@ -1,4 +1,4 @@
-## companion.garmin.com — latest build
+## Garmin Companion — latest build
 
 Compiled Connect IQ watchface apps (`.prg`) for the **Garmin Forerunner 55**
 (`fr55`, 240×240 MIP), built from `master` with the Connect IQ SDK, plus the

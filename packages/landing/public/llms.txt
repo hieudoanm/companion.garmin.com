@@ -1,4 +1,4 @@
-# companion.garmin.com
+# Garmin Companion
 
 > Connect IQ watchfaces for the Garmin Forerunner 55 (fr55, 240×240 MIP
 > display), written in Monkey C.

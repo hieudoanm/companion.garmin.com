@@ -1,5 +1,5 @@
 /* TEAM */
-Project: companion.garmin.com
+Project: Garmin Companion
 Site: https://hieudoanm.github.io/companion.garmin.com/
 Source: https://github.com/hieudoanm/companion.garmin.com
 

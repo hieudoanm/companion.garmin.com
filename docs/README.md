@@ -1,4 +1,4 @@
-# companion.garmin.com — Product Specification
+# Garmin Companion — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
