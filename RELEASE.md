@@ -48,8 +48,10 @@ make build DEVICE=fr55 \
 
 ### Monkey C toolchain
 
-- `cli-monkey-x86_64-unknown-linux-gnu`, `cli-monkey-aarch64-apple-darwin`,
-  `cli-monkey-x86_64-apple-darwin`, `cli-monkey-x86_64-pc-windows-msvc.exe` —
+- `cli-monkey-x86_64-unknown-linux-gnu`, `cli-monkey-aarch64-unknown-linux-gnu`,
+  `cli-monkey-aarch64-apple-darwin`, `cli-monkey-x86_64-apple-darwin`,
+  `cli-monkey-x86_64-pc-windows-msvc.exe`,
+  `cli-monkey-aarch64-pc-windows-msvc.exe` —
   the `monkey` CLI (`check`, `lint`, `format`, `lsp`, `mcp`, …). Source:
   [`crates/`](https://github.com/hieudoanm/companion.garmin.com/tree/master/crates).
 - `extension-vscode-monkey-c.vsix` — VS Code extension
