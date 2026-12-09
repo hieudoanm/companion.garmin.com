@@ -1,19 +1,30 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { FC } from 'react';
-import { PiDownloadSimple } from 'react-icons/pi';
+import {
+  PiAppleLogo,
+  PiCode,
+  PiLinuxLogo,
+  PiPuzzlePiece,
+  PiTerminal,
+  PiWatch,
+  PiWindowsLogo,
+} from 'react-icons/pi';
+import { SiJetbrains } from 'react-icons/si';
+
+import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
+import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download compiled .prg watchfaces for the Garmin Forerunner 55 and sideload them onto your watch.',
+    'Download compiled .prg watchfaces for the Garmin Forerunner 55, the monkey CLI, and the VS Code, Zed, and JetBrains editor extensions.',
   alternates: { canonical: '/downloads/' },
 };
 
-const RELEASES =
-  'https://github.com/hieudoanm/companion.garmin.com/releases/latest/download';
-const RELEASE_PAGE =
-  'https://github.com/hieudoanm/companion.garmin.com/releases/latest';
+const REPO = 'https://github.com/hieudoanm/companion.garmin.com';
+const RELEASES = `${REPO}/releases/latest/download`;
+const RELEASE_PAGE = `${REPO}/releases/latest`;
 
 const WATCHFACES = [
   'barcode',
@@ -34,68 +45,129 @@ const WATCHFACES = [
   'timezones',
 ];
 
+const WATCH: DownloadCell[] = [
+  {
+    name: 'Forerunner 55',
+    icon: PiWatch,
+    desc: '16 compiled .prg watchfaces for the Garmin Forerunner 55 (240×240 MIP), built by CI on every push to master.',
+    assets: WATCHFACES.map((slug) => ({
+      label: slug,
+      href: `${RELEASES}/garmin-${slug}.prg`,
+    })),
+  },
+];
+
+const CLI: DownloadCell[] = [
+  {
+    name: 'macOS',
+    icon: PiAppleLogo,
+    desc: 'Apple Silicon and Intel Macs.',
+    assets: [
+      {
+        label: 'Apple Silicon',
+        href: `${RELEASES}/cli-monkey-aarch64-apple-darwin`,
+      },
+      { label: 'Intel', href: `${RELEASES}/cli-monkey-x86_64-apple-darwin` },
+    ],
+  },
+  {
+    name: 'Linux',
+    icon: PiLinuxLogo,
+    desc: 'x86_64 and ARM64 GNU/Linux distributions.',
+    assets: [
+      {
+        label: 'x86_64',
+        href: `${RELEASES}/cli-monkey-x86_64-unknown-linux-gnu`,
+      },
+      {
+        label: 'ARM64',
+        href: `${RELEASES}/cli-monkey-aarch64-unknown-linux-gnu`,
+      },
+    ],
+  },
+  {
+    name: 'Windows',
+    icon: PiWindowsLogo,
+    desc: 'Windows 10/11, x86_64 and ARM64.',
+    assets: [
+      {
+        label: '.exe',
+        href: `${RELEASES}/cli-monkey-x86_64-pc-windows-msvc.exe`,
+      },
+      {
+        label: 'ARM64 (.exe)',
+        href: `${RELEASES}/cli-monkey-aarch64-pc-windows-msvc.exe`,
+      },
+    ],
+  },
+];
+
+const EDITOR_EXT: DownloadCell[] = [
+  {
+    name: 'VS Code',
+    icon: PiCode,
+    desc: 'Visual Studio Code extension — lint, format, and preview Monkey C/Jungle.',
+    assets: [
+      {
+        label: 'VS Code (.vsix)',
+        href: `${RELEASES}/extension-vscode-monkey-c.vsix`,
+      },
+    ],
+  },
+  {
+    name: 'Zed',
+    icon: PiTerminal,
+    desc: 'Zed editor extension — Tree-sitter grammar, themes, and runtime preview tasks.',
+    assets: [
+      {
+        label: 'Zed (.tar.gz)',
+        href: `${RELEASES}/extension-zed-monkey-c.tar.gz`,
+      },
+    ],
+  },
+  {
+    name: 'JetBrains',
+    icon: SiJetbrains,
+    desc: 'IntelliJ Platform plugin for JetBrains IDEs — versioned asset on the release page.',
+    assets: [{ label: 'JetBrains (.zip)', href: RELEASE_PAGE }],
+  },
+];
+
 const Downloads: FC = () => (
-  <main>
-    <section className="py-20">
-      <div className="mx-auto w-full max-w-6xl px-5">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
-            Download watchfaces
-          </h1>
-          <p className="text-base-content/60 mt-3 text-lg">
-            Compiled <code>.prg</code> binaries for the Garmin Forerunner 55,
-            built by CI on every push to master. See the{' '}
+  <DownloadsTemplate
+    title="Downloads"
+    tagline="Compiled watchfaces for the Garmin Forerunner 55, the monkey toolchain CLI, and editor extensions — everything from the latest release."
+    releaseUrl={RELEASE_PAGE}
+    sections={[
+      { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
+      { icon: PiPuzzlePiece, title: 'Editors Extensions', cells: EDITOR_EXT },
+      { icon: PiWatch, title: 'Watch', cells: WATCH, dropdown: true },
+    ]}
+    panels={[
+      {
+        icon: PiWatch,
+        title: 'Install on your watch',
+        body: (
+          <>
+            Connect the Forerunner 55 over USB and copy the <code>.prg</code>{' '}
+            file into the <code>GARMIN/APPS</code> folder, then eject safely.
+            These builds are signed with an ephemeral CI key — fine for
+            sideloading, but they cannot go to the Connect IQ store. See the{' '}
             <Link href="/gallery/" className="text-primary">
               gallery
             </Link>{' '}
-            for previews, or the{' '}
-            <a href={RELEASE_PAGE} className="text-primary">
-              latest release
-            </a>{' '}
-            for all assets.
-          </p>
-        </div>
-
-        <div className="mb-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {WATCHFACES.map((slug) => (
-            <a
-              key={slug}
-              href={`${RELEASES}/garmin-${slug}.prg`}
-              download
-              className="card border-base-300 bg-base-100 hover:border-primary flex items-center justify-between gap-2 border p-4 transition-colors">
-              <span className="text-base-content text-sm font-semibold">
-                {slug}
-              </span>
-              <PiDownloadSimple className="text-primary h-4 w-4 shrink-0" />
-            </a>
-          ))}
-        </div>
-
-        <div className="border-base-300 bg-base-200/50 rounded-2xl border p-6">
-          <h2 className="text-base-content m-0 mb-2 text-lg leading-tight">
-            Install on your watch
-          </h2>
-          <p className="text-base-content/60 mb-4 text-sm">
-            Connect the Forerunner 55 over USB and copy the <code>.prg</code>{' '}
-            file into the <code>GARMIN/APPS</code> folder, then eject safely:
-          </p>
-          <pre className="bg-base-300 overflow-x-auto rounded-lg p-4 font-mono text-sm">
-            <code>{`cp garmin-hands.prg /Volumes/GARMIN/APPS/
-# safely eject, then pick the watchface in watch settings`}</code>
-          </pre>
-          <p className="text-base-content/60 mt-4 text-sm">
-            These builds are signed with an ephemeral CI key — fine for
-            sideloading, but they cannot go to the Connect IQ store. To build
-            your own, see the{' '}
+            for previews and the{' '}
             <Link href="/docs/" className="text-primary">
               build docs
-            </Link>
-            .
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
+            </Link>{' '}
+            to compile your own.
+          </>
+        ),
+        command:
+          'cp garmin-hands.prg /Volumes/GARMIN/APPS/\n# safely eject, then pick the watchface in watch settings',
+      },
+    ]}
+  />
 );
 
 export default Downloads;
