@@ -25,6 +25,7 @@ if ! command -v pnpm >/dev/null 2>&1; then
 fi
 
 echo "Building extension..."
+rm -rf "$EXT_DIR/out" "$VSIX"
 cd "$EXT_DIR"
 pnpm install --frozen-lockfile
 pnpm run build
