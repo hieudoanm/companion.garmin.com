@@ -2,7 +2,7 @@ packages:
   - 'packages/**/*'
 
 overrides:
-  minimatch: '11.0.12'
+  minimatch: '11.0.13'
 
 allowBuilds:
   '@vscode/vsce-sign': true
