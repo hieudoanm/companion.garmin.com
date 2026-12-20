@@ -252,116 +252,6 @@ jobs:
           path: packages/extensions/editors/jetbrains/build/distributions/*.zip
           if-no-files-found: error
 
-  cli-quality:
-    name: CLI - Quality
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Check formatting
-        run: cargo fmt --manifest-path Cargo.toml --all -- --check
-
-      - name: Run clippy
-        run: cargo clippy --manifest-path Cargo.toml --workspace --all-targets -- -D warnings
-
-      - name: Run tests
-        run: cargo test --manifest-path Cargo.toml --workspace
-
-  cli-coverage:
-    name: CLI - Coverage
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@cargo-llvm-cov
-
-      # Interim gate: workspace line coverage is ~52% today (lsp/sdk crates
-      # drag the total down). Raise --fail-under-lines as coverage improves.
-      - name: Rust coverage
-        run: |
-          cargo llvm-cov \
-            --manifest-path Cargo.toml \
-            --workspace \
-            --tests \
-            --fail-under-lines 50 \
-            --lcov --output-path lcov.info
-
-      - name: Upload coverage report
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: test-coverage-rust
-          path: |
-            lcov.info
-          if-no-files-found: warn
-
-  cli-build:
-    name: CLI - Build (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    # Release binaries are only needed for the master-branch release job;
-    # PRs are covered by the `cli-quality` job.
-    if: github.event_name != 'pull_request'
-    needs: cli-quality
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - macos-latest
-          - macos-26-intel
-          - ubuntu-latest
-          - ubuntu-26.04-arm
-          - windows-latest
-          - windows-11-arm
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Build release binary
-        run: cargo build --release --manifest-path Cargo.toml -p monkey-cli
-
-      - name: Rename binary for release
-        shell: bash
-        run: |
-          case "${{ matrix.os }}" in
-            ubuntu-latest) mv target/release/monkey cli-monkey-x86_64-unknown-linux-gnu ;;
-            ubuntu-26.04-arm) mv target/release/monkey cli-monkey-aarch64-unknown-linux-gnu ;;
-            macos-latest) mv target/release/monkey cli-monkey-aarch64-apple-darwin ;;
-            macos-26-intel) mv target/release/monkey cli-monkey-x86_64-apple-darwin ;;
-            windows-latest) mv target/release/monkey.exe cli-monkey-x86_64-pc-windows-msvc.exe ;;
-            windows-11-arm) mv target/release/monkey.exe cli-monkey-aarch64-pc-windows-msvc.exe ;;
-          esac
-
-      - name: Upload CLI binary
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: cli-monkey-${{ matrix.os }}
-          path: cli-monkey-*
-          if-no-files-found: error
-          retention-days: 7
-
   release:
     name: Release
     runs-on: ubuntu-latest
@@ -370,38 +260,32 @@ jobs:
       - extension-vscode
       - extension-zed
       - extension-jetbrains
-      - cli-build
     if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.apps-build.result == 'success'
     permissions:
       contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
       - name: Download PRG artifacts
         uses: actions/download-artifact@v8.0.2
         with:
           name: apps-prg
           path: dist
-
       - name: Download VS Code extension artifact
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-vscode-vsix
           path: dist
-
       - name: Download Zed extension artifact
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-zed
           path: dist
-
       - name: Download JetBrains extension artifact
         uses: actions/download-artifact@v8.0.2
         with:
           name: extension-jetbrains-plugin
           path: dist
-
       # The Gradle build names the plugin zip monkey-jetbrains-<version>.zip;
       # normalize to the extension-<editor>-<product>-<version> scheme.
       - name: Normalize JetBrains asset name
@@ -417,21 +301,32 @@ jobs:
             mv "$f" "extension-jetbrains-monkey-c-${version}.zip"
           done
           ls -1
-
-      - name: Download CLI binaries
-        uses: actions/download-artifact@v8.0.2
-        with:
-          path: dist
-          pattern: cli-monkey-*
-          merge-multiple: true
-
+      - name: Download CLI artifacts (ci-cli)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha="${{ github.sha }}"
+          run_id=""
+          for i in $(seq 1 60); do
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-cli.yaml/runs?head_sha=${sha}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No successful ci-cli run for ${sha}" >&2
+            exit 1
+          fi
+          gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
+            --jq '.artifacts[].name' | while read -r name; do
+              case "$name" in cli-monkey-*) gh run download "${run_id}" --name "$name" --dir dist ;; esac
+            done
       - name: Delete existing latest release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
           git push origin :refs/tags/latest || true
-
       - name: Create GitHub release
         uses: softprops/action-gh-release@v3.1.0
         with:
