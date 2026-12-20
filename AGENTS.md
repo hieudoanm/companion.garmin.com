@@ -6,7 +6,7 @@ extensions) that lint, formats, and previews Monkey C/Jungle sources.
 
 ## Structure
 
-- `packages/apps/` — 16 buildable Connect IQ watchface apps. Each app is self-contained:
+- `packages/apps/watches/` — 16 buildable Connect IQ watchface apps. Each app is self-contained:
   `manifest.xml`, `monkey.jungle`, `resources/`, `source/App.mc`,
   `source/View.mc`, and a `Makefile` — one app per design in
   `assets/design/svg/` (each has its own `AGENTS.md`).
@@ -45,14 +45,14 @@ extensions) that lint, formats, and previews Monkey C/Jungle sources.
 
 ```bash
 cargo build --release -p monkey-cli   # build the monkey CLI
-target/release/monkey check packages/apps/   # lint + format-check (*.mc / *.jungle)
-target/release/monkey format --write packages/apps/
+target/release/monkey check packages/apps/watches/   # lint + format-check (*.mc / *.jungle)
+target/release/monkey format --write packages/apps/watches/
 
 cd packages/landing
 pnpm install && pnpm run dev  # landing dev server
 pnpm run build                # static export → out/
 
-cd packages/apps/<name>
+cd packages/apps/watches/<name>
 make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
 ```
 
@@ -65,7 +65,7 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
   permissions, languages, or API level.
 - Do not commit secrets, developer keys, SDK credentials, or local machine
   paths as required defaults beyond existing local-dev conventions.
-- `packages/apps/*/bin/`, `node_modules/`, `packages/landing/out/`,
+- `packages/apps/watches/*/bin/`, `node_modules/`, `packages/landing/out/`,
   `packages/extensions/**/out|dist`, `target/`, and generated artifacts
   should not be committed unless explicitly intended.
 - `monkey check` (or `target/release/monkey check`) must pass before
@@ -77,16 +77,16 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
   environment with the required SDK/key.
 - `output: "export"` must stay in the landing `next.config.ts`; `basePath`/
   `assetPrefix` are `/companion.garmin.com` in production.
-- CI is triggered on pushes/PRs to `master`. Every run lints `packages/apps/`
+- CI is triggered on pushes/PRs to `master`. Every run lints `packages/apps/watches/`
   with `monkey check` built from `crates/` in CI. On `master` pushes, CI
-  builds all `packages/apps/*` into signed `.prg` files, builds
+  builds all `packages/apps/watches/*` into signed `.prg` files, builds
   `cli-monkey-*` binaries for 4 platforms, packages the editor extensions,
   and publishes everything to the rolling `latest` release.
 - The CI signing key is ephemeral — fine for sideloaded PRGs. If the apps are
   ever submitted to the Garmin store, sign with the real developer key.
 - Be careful changing `.github/workflows/ci.yaml`: pnpm must be available
   before `actions/setup-node` when using `cache: pnpm`.
-- Update `README.md`, `packages/apps/README.md`, `RELEASE.md`, or landing
+- Update `README.md`, `packages/apps/watches/README.md`, `RELEASE.md`, or landing
   docs when behavior/commands/structure change. Design previews live in
   `assets/design/svg|png`; `assets/svg-to-png.sh` regenerates PNGs and
   `assets/sync-assets.sh` syncs branding into `packages/landing/public/`.
@@ -98,6 +98,6 @@ make build DEVICE=fr55 SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/S
 - `cargo build --workspace` / `cargo test --workspace` clean for toolchain
   changes; `cargo fmt --all -- --check` and `cargo clippy --workspace
 --all-targets -- -D warnings` must pass.
-- `monkey check packages/apps/` clean for Monkey C changes.
+- `monkey check packages/apps/watches/` clean for Monkey C changes.
 - `pnpm run build` produces `packages/landing/out/` for landing changes.
 - App builds verified with the real SDK + developer key.

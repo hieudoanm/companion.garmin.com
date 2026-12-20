@@ -1,6 +1,6 @@
 # 04 — Architecture
 
-- **`packages/apps/`** — 16 independent Connect IQ apps; each is self-contained
+- **`packages/apps/watches/`** — 16 independent Connect IQ apps; each is self-contained
   (`manifest.xml`, `monkey.jungle`, `resources/`, `source/`, `Makefile`)
   and maps to a design in `assets/design/svg/`. Apps do not share code.
 - **`packages/landing`** — Next.js static-export site + docs → GitHub
@@ -19,7 +19,7 @@
 
 ```
 companion.garmin.com/
-├── packages/apps/<name>/           # self-contained Connect IQ app
+├── packages/apps/watches/<name>/           # self-contained Connect IQ app
 │   ├── manifest.xml       # product/permissions/API level
 │   ├── monkey.jungle      # project file list
 │   ├── resources/         # drawables/images
@@ -39,7 +39,7 @@ companion.garmin.com/
 ## Build pipeline
 
 ```
-assets/design/svg/<name>.svg ──design──► packages/apps/<name>/source/*.mc
+assets/design/svg/<name>.svg ──design──► packages/apps/watches/<name>/source/*.mc
         │                                     │ make build
         ▼                                     ▼
    png previews (svg-to-png)              bin/<name>.prg

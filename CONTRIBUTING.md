@@ -6,7 +6,7 @@ Thanks for contributing to the Forerunner 55 Connect IQ watchface repo.
 
 This repo contains:
 
-- `packages/apps/*` — buildable Connect IQ watchface apps (Monkey C).
+- `packages/apps/watches/*` — buildable Connect IQ watchface apps (Monkey C).
 - `crates/*` — Rust workspace with the `monkey-*` toolchain (`monkey` CLI).
 - `packages/extensions/editors/*` — VS Code, Zed, and JetBrains editor
   extensions for Monkey C/Jungle.
@@ -34,14 +34,14 @@ cd packages/landing
 pnpm install
 ```
 
-## Watchface apps (`packages/apps/*`)
+## Watchface apps (`packages/apps/watches/*`)
 
 Each app is self-contained (`manifest.xml`, `monkey.jungle`, `resources/`, `source/*App.mc`, `source/*View.mc`).
 
 Build/run from an app directory:
 
 ```bash
-cd packages/apps/hands
+cd packages/apps/watches/hands
 make build
 make run
 ```
@@ -57,7 +57,7 @@ Keep changes focused, preserve the Forerunner 55 (`fr55`) target unless intentio
 Monkey C formatting/linting uses the `monkey` CLI built from `crates/` in this
 repo (`cargo build --release -p monkey-cli`; prebuilt binaries are on the
 latest release, `scripts/install.sh` installs them):
-`monkey check packages/apps/` and `monkey format --write packages/apps/`.
+`monkey check packages/apps/watches/` and `monkey format --write packages/apps/watches/`.
 
 ## Landing page (`packages/landing`)
 

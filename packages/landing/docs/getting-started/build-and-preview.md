@@ -1,11 +1,12 @@
 # Build and preview an app
 
-Each app under `packages/apps/` builds independently with the Connect IQ SDK.
+Each app under `packages/apps/watches/` builds independently with the Connect IQ
+SDK.
 
 ## Build
 
 ```bash
-cd packages/apps/hands
+cd packages/apps/watches/hands
 make build                      # builds bin/hands.prg for fr55
 ```
 
@@ -28,8 +29,8 @@ make build DEVICE=fr55 \
 ## Direct SDK commands
 
 ```bash
-monkeyc -f packages/apps/hands/monkey.jungle -d fr55 -o packages/apps/hands/bin/hands.prg -y /path/to/developer_key -w
-monkeydo packages/apps/hands/bin/hands.prg fr55
+monkeyc -f packages/apps/watches/hands/monkey.jungle -d fr55 -o packages/apps/watches/hands/bin/hands.prg -y /path/to/developer_key -w
+monkeydo packages/apps/watches/hands/bin/hands.prg fr55
 ```
 
 `monkeyc` compiles the `.jungle` project file into a `.prg`; `monkeydo` runs it

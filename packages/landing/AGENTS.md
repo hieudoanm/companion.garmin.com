@@ -3,8 +3,8 @@
 Next.js 16 (App Router) static-export landing page + docs site, deployed to
 GitHub Pages at `https://hieudoanm.github.io/companion.garmin.com/` (project
 site — `basePath: "/companion.garmin.com"`, `assetPrefix` likewise in
-production). Content is watchface-focused: the four `packages/apps/` faces, the
-16-design gallery, and docs.
+production). Content is watchface-focused: the four `packages/apps/watches/`
+faces, the 16-design gallery, and docs.
 
 ## Commands
 

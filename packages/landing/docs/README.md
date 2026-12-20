@@ -5,7 +5,8 @@
 
 ## What's inside
 
-- **`packages/apps/`** — 16 buildable watchface apps, one per design preview.
+- **`packages/apps/watches/`** — 16 buildable watchface apps, one per design
+  preview.
 - **`assets/design/svg/`** — 16 watchface design previews.
 - **`packages/landing/`** — this site, deployed to GitHub Pages.
 

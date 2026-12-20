@@ -15,10 +15,10 @@
 ## Build an app locally
 
 ```bash
-monkey check packages/apps/            # lint + format-check all *.mc/*.jungle
-monkey format --write packages/apps/   # apply formatting
+monkey check packages/apps/watches/            # lint + format-check all *.mc/*.jungle
+monkey format --write packages/apps/watches/   # apply formatting
 
-cd packages/apps/<name>
+cd packages/apps/watches/<name>
 make build DEVICE=fr55 \
   SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk>" \
   DEVELOPER_KEY="$HOME/.config/garmin/developer_key"
@@ -45,7 +45,7 @@ pnpm run build                                        # static export → out/
 ## CI
 
 `.github/workflows/ci.yaml`: runs on pushes/PRs to `master` and workflow
-dispatch. Lints `packages/apps/` with `monkey check` (builds the `monkey` CLI
+dispatch. Lints `packages/apps/watches/` with `monkey check` (builds the `monkey` CLI
 from `crates/` in CI), runs toolchain quality jobs (fmt/clippy/tests/coverage)
 and extension builds, builds all PRGs on `master`/`main`, publishes the
 `latest` release (PRGs + `cli-monkey-*` binaries + extension artifacts), and
@@ -53,7 +53,7 @@ deploys Pages.
 
 ## Debugging
 
-- Monkey C errors: `monkey check packages/apps/` first; then `make build` for
+- Monkey C errors: `monkey check packages/apps/watches/` first; then `make build` for
   compile errors; `make run` for runtime/simulator issues.
 - PRG won't sideload: check `manifest.xml` product id matches `fr55` and
   API level compatibility.

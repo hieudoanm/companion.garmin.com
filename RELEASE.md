@@ -40,7 +40,7 @@ Requires the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
 and a developer key:
 
 ```bash
-cd packages/apps/hands
+cd packages/apps/watches/hands
 make build DEVICE=fr55 \
   SDK="/path/to/connectiq-sdk" \
   DEVELOPER_KEY="/path/to/developer_key.der"

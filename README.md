@@ -14,7 +14,7 @@ Connect IQ watchfaces for the **Garmin Forerunner 55** (`fr55`, 240×240 MIP), w
 
 ## What's in this repo
 
-- **[`packages/apps/`](packages/apps/)** — 16 buildable Connect IQ watchface apps. Each app has its own `manifest.xml`, `monkey.jungle`, `resources/`, `App.mc`, and `View.mc` so it can be built/run independently — see [`packages/apps/README.md`](packages/apps/README.md) for the full list.
+- **[`packages/apps/watches/`](packages/apps/watches/)** — 16 buildable Connect IQ watchface apps. Each app has its own `manifest.xml`, `monkey.jungle`, `resources/`, `App.mc`, and `View.mc` so it can be built/run independently — see [`packages/apps/watches/README.md`](packages/apps/watches/README.md) for the full list.
 - **[`packages/landing/`](packages/landing/)** — static landing page and documentation site deployed to GitHub Pages.
 - **[`assets/`](assets/)** — design previews (`assets/design/svg|png`, 16 watchface concepts) and branding (`assets/branding/`).
 - **[`crates/`](crates/)** — Rust workspace with the `monkey-*` Monkey C toolchain (`monkey` CLI: lint/format/check/parse/lsp/mcp).
@@ -42,7 +42,7 @@ Connect IQ watchfaces for the **Garmin Forerunner 55** (`fr55`, 240×240 MIP), w
 Each app is buildable from its own directory with the Connect IQ SDK.
 
 ```bash
-cd packages/apps/hands
+cd packages/apps/watches/hands
 make build                      # builds bin/hands.prg for fr55
 make run                        # builds, starts simulator, launches with monkeydo
 ```
@@ -58,8 +58,8 @@ make build DEVICE=fr55 \
 Direct SDK commands also work:
 
 ```bash
-monkeyc -f packages/apps/hands/monkey.jungle -d fr55 -o packages/apps/hands/bin/hands.prg -y /path/to/developer_key -w
-monkeydo packages/apps/hands/bin/hands.prg fr55
+monkeyc -f packages/apps/watches/hands/monkey.jungle -d fr55 -o packages/apps/watches/hands/bin/hands.prg -y /path/to/developer_key -w
+monkeydo packages/apps/watches/hands/bin/hands.prg fr55
 ```
 
 ## Watchface designs
@@ -71,9 +71,9 @@ vendors the SVGs for the site.
 
 ## CI and pages
 
-`.github/workflows/ci.yaml` runs for changes under `packages/apps/**`, `assets/**`, `packages/landing/**`, `ci/**`, and on workflow dispatch. On pushes to `master`, it:
+`.github/workflows/ci.yaml` runs for changes under `packages/apps/watches/**`, `assets/**`, `packages/landing/**`, `ci/**`, and on workflow dispatch. On pushes to `master`, it:
 
-- builds every app in `packages/apps/` into a signed `garmin-*.prg` with the Connect IQ SDK and publishes them to the rolling `latest` GitHub release (notes: [`RELEASE.md`](RELEASE.md)) — CI generates a throwaway signing key, so no secrets are needed
+- builds every app in `packages/apps/watches/` into a signed `garmin-*.prg` with the Connect IQ SDK and publishes them to the rolling `latest` GitHub release (notes: [`RELEASE.md`](RELEASE.md)) — CI generates a throwaway signing key, so no secrets are needed
 - builds the landing page and deploys it to GitHub Pages at <https://hieudoanm.github.io/companion.garmin.com/>
 
 ## Device notes
@@ -86,8 +86,8 @@ vendors the SVGs for the site.
 
 Monkey C formatting/linting uses the `monkey` CLI built from [`crates/`](crates/)
 in this repo (`cargo build --release -p monkey-cli`, then
-`monkey check packages/apps/` must pass before `.mc` edits are done;
-`monkey format --write packages/apps/` applies formatting). Prebuilt binaries
+`monkey check packages/apps/watches/` must pass before `.mc` edits are done;
+`monkey format --write packages/apps/watches/` applies formatting). Prebuilt binaries
 and editor extensions are on the [latest release](https://github.com/hieudoanm/companion.garmin.com/releases/tag/latest)
 — `scripts/install.sh` installs them. App
 builds require the Connect IQ SDK and a developer key — see
