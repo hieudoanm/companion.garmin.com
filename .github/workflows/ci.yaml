@@ -371,7 +371,6 @@ jobs:
       - extension-zed
       - extension-jetbrains
       - cli-build
-      - landing-build
     if: github.event_name == 'push' && github.ref == 'refs/heads/master' && needs.apps-build.result == 'success'
     permissions:
       contents: write
