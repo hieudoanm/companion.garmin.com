@@ -12,6 +12,14 @@ Connect IQ watchfaces for the **Garmin Forerunner 55** (`fr55`, 240×240 MIP), w
 
 **Keywords:** `Garmin`, `Forerunner 55`, `FR55`, `Connect IQ`, `Monkey C`, `Watchfaces`.
 
+## Screenshots
+
+![Watchface gallery](packages/landing/screenshots/02-gallery.png)
+
+|                                                      |     |
+| ---------------------------------------------------- | --- |
+| ![Landing](packages/landing/screenshots/00-home.png) |     |
+
 ## What's in this repo
 
 - **[`packages/apps/watches/`](packages/apps/watches/)** — 16 buildable Connect IQ watchface apps. Each app has its own `manifest.xml`, `monkey.jungle`, `resources/`, `App.mc`, and `View.mc` so it can be built/run independently — see [`packages/apps/watches/README.md`](packages/apps/watches/README.md) for the full list.
