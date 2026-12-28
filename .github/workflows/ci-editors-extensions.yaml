@@ -79,10 +79,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.2.0
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          node-version-file: .nvmrc
+          install: node
 
       - name: Test formatter
         run: node --test formatter/
