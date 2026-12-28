@@ -5,9 +5,25 @@ permissions:
 
 on:
   push:
+    paths:
+      - '.github/workflows/ci-watches.yaml'
+      - '.ovm.toml'
+      - crates/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - packages/apps/watches/**
     branches:
       - master
   pull_request:
+    paths:
+      - '.github/workflows/ci-watches.yaml'
+      - '.ovm.toml'
+      - crates/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - packages/apps/watches/**
     branches:
       - master
   workflow_dispatch:
