@@ -18,6 +18,8 @@
 //! Paths may be files or directories; directories are searched recursively
 //! for `*.mc` and `*.jungle` files.
 
+mod figlet;
+
 use std::env;
 use std::fs;
 use std::io::{self, Read};
@@ -84,6 +86,7 @@ ENVIRONMENT:
 ";
 
 fn main() -> ExitCode {
+    eprintln!("{}", figlet::self_banner());
     let args: Vec<String> = env::args().skip(1).collect();
     let Some(cmd) = args.first() else {
         eprint!("{}", USAGE);
