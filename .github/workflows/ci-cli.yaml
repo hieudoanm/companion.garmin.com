@@ -69,7 +69,7 @@ jobs:
           install: 'rust'
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@cargo-llvm-cov
+        run: cargo install cargo-llvm-cov --locked
 
       # Interim gate: workspace line coverage is ~52% today (lsp/sdk crates
       # drag the total down). Raise --fail-under-lines as coverage improves.
