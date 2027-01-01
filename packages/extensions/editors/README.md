@@ -1,7 +1,8 @@
 # monkey — editor extensions
 
-Editor integrations for [monkey](https://github.com/hieudoanm/companion.garmin.com) —
-Monkey C / `monkey.jungle` support for Garmin Connect IQ development.
+Editor integrations for
+[monkey](https://github.com/hieudoanm/companion.garmin.com) — Monkey C /
+`monkey.jungle` support for Garmin Connect IQ development.
 
 | Editor    | Directory    | Stack           | How it works                                                    |
 | --------- | ------------ | --------------- | --------------------------------------------------------------- |
@@ -13,7 +14,7 @@ Monkey C / `monkey.jungle` support for Garmin Connect IQ development.
 
 ```bash
 # VS Code
-pnpm --filter monkey-c build
+pnpm --filter @companion.garmin.com/monkey-c build
 
 # Zed
 make -C packages/extensions/editors/zed package

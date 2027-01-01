@@ -1,5 +1,5 @@
 {
-  "name": "tree-sitter-jungle",
+  "name": "@companion.garmin.com/tree-sitter-jungle",
   "version": "0.1.0",
   "description": "Tree-sitter grammar for Garmin Connect IQ Jungle files",
   "license": "MIT",

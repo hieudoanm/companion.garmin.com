@@ -1,5 +1,5 @@
 {
-  "name": "monkey-c",
+  "name": "@companion.garmin.com/monkey-c",
   "displayName": "Monkey C",
   "description": "Monkey C and Jungle syntax highlighting, formatting, dark color theme, and file icons for Garmin Connect IQ.",
   "version": "0.0.1",
